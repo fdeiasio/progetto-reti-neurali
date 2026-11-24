@@ -20,11 +20,11 @@ int main() {
     const Renderer gameWindow;
 
     // Independent streams derived from one master seed
-    constexpr std::uint32_t kMasterSeed = 42;
     std::seed_seq lander_seed{kMasterSeed, 0u};
     std::seed_seq som_seed{kMasterSeed, 1u};
     std::mt19937 lander_rng{lander_seed};
     std::mt19937 som_rng{som_seed};
+    
     Lander lander = RandomLander(lander_rng);
     SelfOrganizingMap som(som_rng);
     uint32_t step = 0;

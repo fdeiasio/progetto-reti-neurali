@@ -2,6 +2,11 @@
 
 #include <cstdint>
 
+// ========================== RNG ==========================
+
+// Every random stream is derived from this seed
+inline constexpr uint32_t kMasterSeed = 42;
+
 // ========================== WINDOW =======================
 
 // The world fills the whole window

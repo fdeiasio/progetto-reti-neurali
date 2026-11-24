@@ -32,4 +32,6 @@ public:
     [[nodiscard]] uint32_t GetWinner(const StateVector& input) const;
 
     uint32_t Update(const StateVector& input, uint32_t t);
+
+    void Dump(const char* path = "som.bin") const;
 };

@@ -16,9 +16,9 @@ enum class Status {
     Won
 };
 
-constexpr bool IsSuccess(Status s)  { return s == Status::Won; }
-constexpr bool IsFinished(Status s) { return s != Status::Idle && s != Status::Active; }
-constexpr bool IsGameOver(Status s) { return IsFinished(s) && !IsSuccess(s); }
+constexpr inline bool IsSuccess(Status s)  { return s == Status::Won; }
+constexpr inline bool IsFinished(Status s) { return s != Status::Idle && s != Status::Active; }
+constexpr inline bool IsGameOver(Status s) { return IsFinished(s) && !IsSuccess(s); }
 
 // ==== INPUT ====
 struct GameInput {
@@ -28,8 +28,7 @@ struct GameInput {
 };
 
 // ==== LANDER ====
-class Lander {
-public:
+struct Lander {
     float    x      = 0;
     float    y      = 0;
     float    vx     = 0;
@@ -38,7 +37,7 @@ public:
     uint32_t fuel   = kLanderInitFuel;
     Status   status = Status::Idle;
 
-    explicit Lander(float x0, float y0) : x(x0), y(y0) {}
+    Lander(float x0, float y0) : x(x0), y(y0) {}
 
     void Update(GameInput input);
 };

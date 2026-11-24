@@ -46,9 +46,10 @@ inline constexpr int kTextFontSize  = 32;
 
 // ========================== SOM ===========================
 
-inline constexpr int   kSomDim   = 30;  // grid side: kSomDim * kSomDim neurons
+inline constexpr int   kSomDim   = 40;  // grid side: kSomDim * kSomDim neurons
 
 inline constexpr float kSomAlphaStart  = 0.5f;
-inline constexpr float kSomAlphaMin    = 0.01f;
-inline constexpr float kSomRadiusMin   = 0.5f;
+inline constexpr float kSomAlphaMin    = 0.001f;
+inline constexpr float kSomRadiusStart = 20.0f;
+inline constexpr float kSomRadiusMin   = 0.001f;
 inline constexpr float kSomDecaySteps  = 100000;  // steps for alpha and radius to shrink by e

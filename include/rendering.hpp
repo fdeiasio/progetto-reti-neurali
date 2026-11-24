@@ -9,7 +9,7 @@
 // Owns the window and the assets: raylib needs the window open before loading textures
 class Renderer {
 public:
-    enum Sprite : std::uint8_t {
+    enum class Sprite {
         kSpriteIdle,
         kSpriteThrust1,
         kSpriteThrust2,

@@ -2,7 +2,6 @@
 
 #include <array>
 #include <cstdint>
-#include <random>
 
 #include "config.hpp"
 #include "core.hpp"
@@ -27,7 +26,7 @@ class SelfOrganizingMap {
 public:
     std::array<Weight, kSomDim * kSomDim> weights{};
 
-    explicit SelfOrganizingMap(std::mt19937& rng);
+    explicit SelfOrganizingMap(Rng& rng);
 
     [[nodiscard]] uint32_t GetWinner(const StateVector& input) const;
 

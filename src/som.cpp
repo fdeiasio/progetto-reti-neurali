@@ -23,7 +23,7 @@ float kSomRadius(uint32_t t) { return std::max(kSomRadiusMin, kSomRadiusStart * 
 
 // ==== SOM ====
 
-SelfOrganizingMap::SelfOrganizingMap(std::mt19937& rng) {
+SelfOrganizingMap::SelfOrganizingMap(Rng& rng) {
     for (Weight& w : weights) {
         w.x     = Uniform(rng, 0, 1);
         w.y     = Uniform(rng, 0, 1);

@@ -64,7 +64,7 @@ Status NextStatus(const Lander& l, GameInput input) {
 
 }
 
-Lander RandomLander(std::mt19937& rng) {
+Lander RandomLander(Rng& rng) {
     const float x = Uniform(rng, kLanderMinX, kLanderMaxX);
     const float y = Uniform(rng, kLanderMinY, kLanderMaxY);
     return Lander{x, y};

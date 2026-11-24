@@ -4,7 +4,7 @@ LIBS    = ./raylib/lib/libraylib.a -lGL -lm -lpthread -ldl -lrt -lX11
 
 all: bin/game bin/viewsom
 
-bin/game: app/game.cpp src/rendering.cpp src/core.cpp src/som.cpp $(wildcard include/*.hpp)
+bin/game: app/game.cpp src/rendering.cpp src/core.cpp src/som.cpp src/rng.cpp $(wildcard include/*.hpp)
 	mkdir -p bin
 	$(CXX) $(CXXFLAGS) $(filter %.cpp,$^) -o $@ $(LIBS)
 

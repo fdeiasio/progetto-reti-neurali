@@ -65,8 +65,8 @@ Status NextStatus(const Lander& l, GameInput input) {
 }
 
 Lander RandomLander(std::mt19937& rng) {
-    const float x = std::uniform_real_distribution<float>{kLanderMinX, kLanderMaxX}(rng);
-    const float y = std::uniform_real_distribution<float>{kLanderMinY, kLanderMaxY}(rng);
+    const float x = Uniform(rng, kLanderMinX, kLanderMaxX);
+    const float y = Uniform(rng, kLanderMinY, kLanderMaxY);
     return Lander{x, y};
 }
 

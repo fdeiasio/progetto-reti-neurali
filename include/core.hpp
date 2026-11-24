@@ -42,6 +42,12 @@ struct Lander {
     void Update(GameInput input);
 };
 
+// Uniform float in [lo, hi) from 24 raw bits: unlike std::uniform_real_distribution,
+// the result is identical on every standard library
+inline float Uniform(std::mt19937& rng, float lo, float hi) {
+    return lo + (hi - lo) * static_cast<float>(rng() >> 8) * (1.0f / 16777216.0f);
+}
+
 // Lander at a random point inside the start boundary; same seed, same sequence
 Lander RandomLander(std::mt19937& rng);
 

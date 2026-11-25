@@ -33,12 +33,7 @@ int main() {
             continue;
         }
 
-        const Lander prev = lander;
         lander.Update(input);
-        if (!IsFinished(prev.status)) {  // a finished lander repeats one frozen state
-            if (IsKeyDown(KEY_R)) std::printf("reward %+.3f\n", Reward(prev, lander));
-            if (IsKeyDown(KEY_T)) TileCoder::Print(lander);
-        }
         gameWindow.Draw(lander);
     }
 }

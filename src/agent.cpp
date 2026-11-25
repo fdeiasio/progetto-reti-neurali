@@ -1,4 +1,7 @@
 #include <algorithm>
+#include <cstdio>
+#include <filesystem>
+#include <string>
 
 #include "agent.hpp"
 
@@ -35,4 +38,39 @@ void QAgent::Update(const TileCoder::Tiles& tiles, std::size_t action, float rew
     const float step = kAlpha / kTilings * (target - Q(tiles, action));
     float* w = &weights_[action * TileCoder::kNumTiles];
     for (uint32_t tile : tiles) w[tile] += step;
+}
+
+namespace {
+struct Header {
+    uint32_t actions;
+    uint32_t tiles;
+};
+}  // namespace
+
+void QAgent::Save(const char* path) const {
+    std::filesystem::create_directories(std::filesystem::path(path).parent_path());
+    // write then rename: a reader never sees a half-written file
+    const std::string tmp = std::string(path) + ".tmp";
+    if (FILE* f = std::fopen(tmp.c_str(), "wb")) {
+        const Header h{kNumActions, TileCoder::kNumTiles};
+        std::fwrite(&h, sizeof h, 1, f);
+        std::fwrite(weights_.data(), sizeof(float), weights_.size(), f);
+        std::fclose(f);
+        std::rename(tmp.c_str(), path);
+    }
+}
+
+bool QAgent::Load(const char* path) {
+    FILE* f = std::fopen(path, "rb");
+    if (!f) return false;
+
+    Header h{};
+    std::vector<float> loaded(weights_.size());
+    const bool ok = std::fread(&h, sizeof h, 1, f) == 1
+                 && h.actions == kNumActions && h.tiles == TileCoder::kNumTiles
+                 && std::fread(loaded.data(), sizeof(float), loaded.size(), f) == loaded.size();
+    std::fclose(f);
+
+    if (ok) weights_ = std::move(loaded);
+    return ok;
 }

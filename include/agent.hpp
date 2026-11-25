@@ -2,6 +2,7 @@
 
 #include <array>
 #include <cstddef>
+#include <cstdint>
 #include <vector>
 
 #include "config.hpp"
@@ -35,6 +36,9 @@ public:
     // `done`: next is terminal
     void Update(const TileCoder::Tiles& tiles, std::size_t action, float reward,
                 const TileCoder::Tiles& next, bool done);
+
+    void Save(const char* path = kWeightsPath) const;
+    [[nodiscard]] bool Load(const char* path = kWeightsPath);
 
 private:
     std::vector<float> weights_;  // [action][tile]

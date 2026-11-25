@@ -74,3 +74,12 @@ inline constexpr float kShapeAngle = 2;
 
 // Split evenly over the active tiles
 inline constexpr float kAlpha = 0.1f;
+
+// ========================== TRAINING =====================
+
+inline constexpr int         kMaxEpisodes  = 20000;
+inline constexpr int         kReportEvery  = 500;  // episodes per progress line
+inline constexpr float       kEpsilonStart = 1.0f;
+inline constexpr float       kEpsilonMin   = 0.05f;
+inline constexpr float       kEpsilonDecay = 0.9995f;  // per episode
+inline constexpr const char* kWeightsPath  = "weights/agent.bin";

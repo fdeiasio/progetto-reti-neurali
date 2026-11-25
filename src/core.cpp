@@ -13,8 +13,7 @@ void Rotate(Lander& l, GameInput input) {
     if (input.left)  { l.theta -= kTorque; }
     if (input.right) { l.theta += kTorque; }
 
-    // Keep the angle in [-180, 180] so a full turn counts as upright
-    l.theta = std::remainder(l.theta, 360.0f);
+    l.theta = std::clamp(l.theta, -kMaxAngle, kMaxAngle);
 }
 
 void Move(Lander& l, GameInput input) {

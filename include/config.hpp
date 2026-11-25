@@ -31,7 +31,8 @@ inline constexpr float kDeltaTime = 0.0167f;
 inline constexpr float kGravity   = 120;
 inline constexpr float kThrust    = 200;
 inline constexpr float kTorque    = 1;
-inline constexpr float kMaxSpeed  = 600;
+inline constexpr float kMaxSpeed  = 600;  // per axis; the lander can never exceed it
+inline constexpr float kMaxAngle  = 45;   // degrees either side of upright; the lander can never exceed it
 
 // ========================== LANDING ======================
 
@@ -48,3 +49,10 @@ inline constexpr float kLanderWidth  = kLanderHeight;
 
 inline constexpr int kTitleFontSize = 64;
 inline constexpr int kTextFontSize  = 32;
+
+// ========================== TILE CODING ==================
+
+// Each tiling is a grid of (kTilesPerDim + 1)^5 tiles; the extra tile per dimension
+// absorbs the shift between tilings. A state activates one tile per tiling.
+inline constexpr int kTilings     = 8;
+inline constexpr int kTilesPerDim = 8;

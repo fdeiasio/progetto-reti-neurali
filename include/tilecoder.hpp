@@ -30,4 +30,7 @@ public:
     [[nodiscard]] static Features Normalize(const Lander& l);
     [[nodiscard]] static Tiles    Encode(const Features& f);
     [[nodiscard]] static Tiles    Encode(const Lander& l) { return Encode(Normalize(l)); }
+
+    // Debug: print the features and, per tiling, the tile index and its cell in each dimension
+    static void Print(const Lander& l);
 };

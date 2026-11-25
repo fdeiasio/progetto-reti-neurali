@@ -1,6 +1,7 @@
 #include "raylib.h"
 #include "core.hpp"
 #include "rendering.hpp"
+#include "tilecoder.hpp"
 
 namespace {
 
@@ -30,6 +31,7 @@ int main() {
         }
 
         lander.Update(input);
+        TileCoder::Print(lander); 
         gameWindow.Draw(lander);
     }
 }

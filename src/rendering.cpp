@@ -18,31 +18,21 @@ Renderer::Sprite GetLanderSprite(Status s) {
             return std::fmod(GetTime() * 4, 1.0) < 0.5
                 ? Renderer::kSpriteThrust1
                 : Renderer::kSpriteThrust2;
-        case Status::Too_Angled:
-        case Status::Too_Far:
-        case Status::Too_Fast:
+        case Status::Lost:
             return Renderer::kSpriteCrashed;
         case Status::Idle:
-        case Status::Out_of_Bounds:
         case Status::Won:
             return Renderer::kSpriteIdle;
     }
     return Renderer::kSpriteIdle;
 }
 
-constexpr const char* GetGameOverMessage(Status s) {
-    switch (s) {
-        case Status::Out_of_Bounds:
-            return "The lander had ambitions that exceeded its capabilities";
-        case Status::Too_Fast:
-            return "The lander met the ground too fast for its own good";
-        case Status::Too_Angled:
-            return "The lander tried to land on its side, it failed";
-        case Status::Too_Far:
-            return "The lander should calibrate distance better";
-        default:
-            return "Unknown";
-    }
+// A lost lander stops updating, so its final state still shows why it was lost
+const char* GetGameOverMessage(const Lander& l) {
+    if (l.IsOutOfBounds()) return "The lander had ambitions that exceeded its capabilities";
+    if (l.IsTooFast())     return "The lander met the ground too fast for its own good";
+    if (l.IsTooAngled())   return "The lander tried to land on its side, it failed";
+    return "The lander should calibrate distance better";
 }
 
 void DrawLander(const Lander& l, const Texture2D& sprite) {
@@ -113,10 +103,10 @@ void Renderer::Draw(const Lander& l) const {
     DrawFuelDisplay(font_, l.fuel);
     DrawLander(l, sprites_[GetLanderSprite(l.status)]);
 
-    if (IsGameOver(l.status))
-        DrawEndScreen(font_, "Game\nOver", GetGameOverMessage(l.status));
+    if (l.status == Status::Lost)
+        DrawEndScreen(font_, "Game\nOver", GetGameOverMessage(l));
 
-    if (IsSuccess(l.status))
+    if (l.status == Status::Won)
         DrawEndScreen(font_, "Success!", "You landed safely!");
 
     EndDrawing();

@@ -9,8 +9,8 @@ float Unit(float v, float lo, float hi) { return std::clamp((v - lo) / (hi - lo)
 
 TileCoder::Features TileCoder::Normalize(const Lander& l) {
     return {
-        Unit(l.x,     0,                 kWorldWidth),
-        Unit(l.y,     0,                 kGroundHeight),
+        Unit(l.x,     0,          kWorldWidth),
+        Unit(l.y,     0,          kGroundHeight),
         Unit(l.vx,    -kMaxSpeed, kMaxSpeed),
         Unit(l.vy,    -kMaxSpeed, kMaxSpeed),
         Unit(l.theta, -kMaxAngle, kMaxAngle),
@@ -30,21 +30,4 @@ TileCoder::Tiles TileCoder::Encode(const Features& f) {
         tiles[t] = static_cast<uint32_t>(t) * kTilesPerTiling + index;
     }
     return tiles;
-}
-
-void TileCoder::Print(const Lander& l) {
-    const Features f     = Normalize(l);
-    const Tiles    tiles = Encode(f);
-
-    std::printf("features  x=%.3f y=%.3f vx=%.3f vy=%.3f theta=%.3f\n", f[0], f[1], f[2], f[3], f[4]);
-    for (int t = 0; t < kTilings; t++) {
-        uint32_t rest = tiles[t] % kTilesPerTiling;
-        uint32_t cell[kDims];
-        for (int d = kDims - 1; d >= 0; d--) {
-            cell[d] = rest % (kTilesPerDim + 1);
-            rest   /= kTilesPerDim + 1;
-        }
-        std::printf("tiling %d  tile %6u  cells x=%u y=%u vx=%u vy=%u theta=%u\n",
-                    t, tiles[t], cell[0], cell[1], cell[2], cell[3], cell[4]);
-    }
 }

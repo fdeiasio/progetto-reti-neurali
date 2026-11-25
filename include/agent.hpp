@@ -2,16 +2,15 @@
 
 #include <array>
 #include <cstddef>
-#include <cstdint>
 #include <vector>
 
 #include "config.hpp"
+#include "params.hpp"
 #include "core.hpp"
 #include "rng.hpp"
 #include "tilecoder.hpp"
 
 // ==== ACTIONS ====
-// An action is an index into this table
 inline constexpr std::array<GameInput, 6> kActions = {{
     {false, false, false},  // nothing
     {false, false, true },  // thrust
@@ -25,23 +24,24 @@ inline constexpr std::size_t kNumActions = kActions.size();
 // ==== Q-LEARNER ====
 class QAgent {
 public:
-    explicit QAgent(Rng& rng) : weights_(kNumActions * TileCoder::kNumTiles, 0.0f), rng_(rng) {}
+    explicit QAgent(Rng& rng) 
+        : weights_(kNumActions * TileCoder::kNumTiles, 0.0f)
+        , rng_(rng) 
+    {}
 
-    [[nodiscard]] float Q(const TileCoder::Tiles& tiles, std::size_t action) const;
+    std::size_t GreedyAction(const Lander& state);
+    std::size_t ChooseAction(const Lander& state, float epsilon);
 
-    // Ties are broken at random
-    [[nodiscard]] std::size_t Greedy(const TileCoder::Tiles& tiles);
-    [[nodiscard]] std::size_t ChooseAction(const TileCoder::Tiles& tiles, float epsilon);
+    void Update(const Lander& state, std::size_t action, float reward, const Lander& next);
 
-    // `done`: next is terminal
-    void Update(const TileCoder::Tiles& tiles, std::size_t action, float reward,
-                const TileCoder::Tiles& next, bool done);
-
-    void Save(const char* path = kWeightsPath) const;
-    [[nodiscard]] bool Load(const char* path = kWeightsPath);
+    bool Save(const char* path = kWeightsPath) const;
+    bool Load(const char* path = kWeightsPath);
 
 private:
-    std::vector<float> weights_;  // [action][tile]
+    // Value of every action for the given active tiles
+    std::array<float, kNumActions> QValues(const TileCoder::Tiles& tiles) const;
+
+    std::vector<float> weights_; 
     Rng&               rng_;
 };
 
@@ -50,8 +50,8 @@ class AgentController : public Controller {
 public:
     explicit AgentController(QAgent& agent) : agent_(agent) {}
 
-    [[nodiscard]] GameInput GetInput(const Lander& lander) const override {
-        return kActions[agent_.Greedy(TileCoder::Encode(lander))];
+    GameInput GetInput(const Lander& lander) const override {
+        return kActions[agent_.GreedyAction(lander)];
     }
 
 private:

@@ -22,7 +22,7 @@ public:
     Renderer(const Renderer&)            = delete;
     Renderer& operator=(const Renderer&) = delete;
 
-    [[nodiscard]] bool ShouldClose() const;
+    bool ShouldClose() const;
     void Draw(const Lander& lander) const;
 
 private:

@@ -1,21 +1,13 @@
-#include <cstdio>
-
 #include "raylib.h"
 #include "core.hpp"
 #include "rendering.hpp"
-#include "reward.hpp"
-#include "tilecoder.hpp"
-
-namespace {
 
 class KeyboardController : public Controller {
 public:
-    [[nodiscard]] GameInput GetInput(const Lander&) const override {
+    GameInput GetInput(const Lander&) const override {
         return { IsKeyDown(KEY_LEFT), IsKeyDown(KEY_RIGHT), IsKeyDown(KEY_SPACE) };
     }
 };
-
-}  // namespace
 
 static const KeyboardController controller;
 
@@ -28,7 +20,7 @@ int main() {
     while (!gameWindow.ShouldClose()) {
         GameInput input = controller.GetInput(lander);
 
-        if (IsFinished(lander.status) && IsKeyPressed(KEY_SPACE)) [[unlikely]] {
+        if (lander.IsFinished() && IsKeyPressed(KEY_SPACE)) [[unlikely]] {
             lander = RandomLander(lander_rng);
             continue;
         }

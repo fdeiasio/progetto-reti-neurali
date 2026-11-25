@@ -4,6 +4,7 @@
 #include <cstdint>
 
 #include "config.hpp"
+#include "params.hpp"
 #include "core.hpp"
 
 namespace detail {
@@ -25,10 +26,7 @@ public:
     using Features = std::array<float, kDims>;  // each in [0, 1]
     using Tiles    = std::array<uint32_t, kTilings>;  // indices in [0, kNumTiles)
 
-    [[nodiscard]] static Features Normalize(const Lander& l);
-    [[nodiscard]] static Tiles    Encode(const Features& f);
-    [[nodiscard]] static Tiles    Encode(const Lander& l) { return Encode(Normalize(l)); }
-
-    // Debug
-    static void Print(const Lander& l);
+    static Features Normalize(const Lander& l);
+    static Tiles    Encode(const Features& f);
+    static Tiles    Encode(const Lander& l) { return Encode(Normalize(l)); }
 };

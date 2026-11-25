@@ -5,29 +5,14 @@
 #include "config.hpp"
 #include "rng.hpp"
 
-// ==== LANDER STATUS ====
-enum class Status {
-    Idle,
-    Active,
-    Too_Fast,
-    Too_Angled,
-    Too_Far,
-    Out_of_Bounds,
-    Won
-};
+enum class Status { Idle, Active, Lost, Won };
 
-constexpr inline bool IsSuccess(Status s)  { return s == Status::Won; }
-constexpr inline bool IsFinished(Status s) { return s != Status::Idle && s != Status::Active; }
-constexpr inline bool IsGameOver(Status s) { return IsFinished(s) && !IsSuccess(s); }
-
-// ==== INPUT ====
 struct GameInput {
     bool left   = false;
     bool right  = false;
     bool thrust = false;
 };
 
-// ==== LANDER ====
 struct Lander {
     float    x      = 0;
     float    y      = 0;
@@ -40,6 +25,14 @@ struct Lander {
     Lander(float x0, float y0) : x(x0), y(y0) {}
 
     void Update(GameInput input);
+
+    bool IsFinished() const;
+    bool HasFuel() const;
+    bool HasTouchedDown() const;
+    bool IsOnPad() const;
+    bool IsOutOfBounds() const;
+    bool IsTooFast() const;
+    bool IsTooAngled() const;
 };
 
 // Lander at a random point inside the start boundary; same seed, same sequence
@@ -50,5 +43,5 @@ Lander RandomLander(Rng& rng);
 class Controller {
 public:
     virtual ~Controller() = default;
-    [[nodiscard]] virtual GameInput GetInput(const Lander& lander) const = 0;
+    virtual GameInput GetInput(const Lander& lander) const = 0;
 };

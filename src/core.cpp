@@ -8,7 +8,6 @@ namespace {
 constexpr float kDegToRad = 3.14159265358979f / 180.0f;
 
 // ==== PHYSICS ====
-
 void Rotate(Lander& l, GameInput input) {
     if (input.left)  { l.theta -= kTorque; }
     if (input.right) { l.theta += kTorque; }
@@ -17,7 +16,7 @@ void Rotate(Lander& l, GameInput input) {
 }
 
 void Move(Lander& l, GameInput input) {
-    const float thrust  = input.thrust && l.fuel > 0 ? kThrust : 0;
+    const float thrust  = input.thrust && l.HasFuel() ? kThrust : 0;
     const float radians = l.theta * kDegToRad;
     const float ax      = thrust * std::sin(radians);
     const float ay      = kGravity - thrust * std::cos(radians);
@@ -37,31 +36,34 @@ void Move(Lander& l, GameInput input) {
     l.y = std::min(l.y, kGroundHeight);
 }
 
-void UpdateFuel(Lander& l, GameInput input) { if (input.thrust && l.fuel > 0) { --l.fuel; } }
+void UpdateFuel(Lander& l, GameInput input) { 
+    if (input.thrust && l.HasFuel()) { --l.fuel; } 
+}
 
 // ==== STATUS ====
-
-bool IsOutOfBounds(const Lander& l)  { return l.x < 0 || l.x > kWorldWidth || l.y < 0; }
-bool HasTouchedDown(const Lander& l) { return l.y >= kGroundHeight; }
-bool IsTooFast(const Lander& l)      { return std::hypot(l.vx, l.vy) >= kVelThreshold; }
-bool IsTooAngled(const Lander& l)    { return std::fabs(l.theta) >= kAngleThreshold; }
-bool IsOnPad(const Lander& l)        { return l.x > kWinStart && l.x < kWinEnd; }
-
-Status TouchdownStatus(const Lander& l) {
-    if (IsTooFast(l))   { return Status::Too_Fast; }
-    if (IsTooAngled(l)) { return Status::Too_Angled; }
-    if (!IsOnPad(l))    { return Status::Too_Far; }
-    return Status::Won;
-}
-
-// Checks run from highest to lowest priority
 Status NextStatus(const Lander& l, GameInput input) {
-    if (IsOutOfBounds(l))  { return Status::Out_of_Bounds; }
-    if (HasTouchedDown(l)) { return TouchdownStatus(l); }
-    return input.thrust && l.fuel > 0 ? Status::Active : Status::Idle;
+    if (l.IsOutOfBounds()) { return Status::Lost; }
+
+    if (l.HasTouchedDown()) {
+        if (l.IsTooFast())   { return Status::Lost; }
+        if (l.IsTooAngled()) { return Status::Lost; }
+        if (!l.IsOnPad())    { return Status::Lost; }
+        return Status::Won;
+    }
+
+    if (input.thrust && l.HasFuel()) { return Status::Active; }
+    return Status::Idle;
 }
 
-}
+} // namespace
+
+bool Lander::IsFinished() const     { return status == Status::Won || status == Status::Lost; }
+bool Lander::HasFuel() const        { return fuel > 0; }
+bool Lander::HasTouchedDown() const { return y >= kGroundHeight; }
+bool Lander::IsOnPad() const        { return x > kWinStart && x < kWinEnd; }
+bool Lander::IsOutOfBounds() const  { return x < 0 || x > kWorldWidth || y < 0; }
+bool Lander::IsTooFast() const      { return std::hypot(vx, vy) >= kVelThreshold; }
+bool Lander::IsTooAngled() const    { return std::fabs(theta) >= kAngleThreshold; }
 
 Lander RandomLander(Rng& rng) {
     const float x = Uniform(rng, kLanderMinX, kLanderMaxX);
@@ -70,7 +72,7 @@ Lander RandomLander(Rng& rng) {
 }
 
 void Lander::Update(GameInput input) {
-    if (IsFinished(status)) return;
+    if (IsFinished()) return;
 
     Rotate(*this, input);
     Move(*this, input);

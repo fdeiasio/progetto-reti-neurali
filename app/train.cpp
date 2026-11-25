@@ -3,6 +3,7 @@
 #include <cstdio>
 
 #include "agent.hpp"
+#include "params.hpp"
 #include "reward.hpp"
 
 int main() {
@@ -16,19 +17,16 @@ int main() {
         // Episode e always starts from the same lander
         Rng    rng    = MakeRng(kStreamLander, static_cast<std::uint32_t>(episode));
         Lander lander = RandomLander(rng);
-        auto   tiles  = TileCoder::Encode(lander);
 
-        while (!IsFinished(lander.status)) {
-            const std::size_t action = agent.ChooseAction(tiles, epsilon);
+        while (!lander.IsFinished()) {
+            const std::size_t action = agent.ChooseAction(lander, epsilon);
             const Lander      prev   = lander;
             lander.Update(kActions[action]);
 
-            const auto next = TileCoder::Encode(lander);
-            agent.Update(tiles, action, Reward(prev, lander), next, IsFinished(lander.status));
-            tiles = next;
+            agent.Update(prev, action, Reward(prev, lander), lander);
         }
 
-        wins += IsSuccess(lander.status);
+        wins += lander.status == Status::Won;
         epsilon = std::max(kEpsilonMin, epsilon * kEpsilonDecay);
 
         if (episode % kReportEvery == 0) {

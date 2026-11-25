@@ -4,10 +4,10 @@
 #include <cstddef>
 #include <vector>
 
-#include "config.hpp"
+#include "game/config.hpp"
 #include "params.hpp"
-#include "core.hpp"
-#include "rng.hpp"
+#include "game/core.hpp"
+#include "game/rng.hpp"
 #include "tilecoder.hpp"
 
 // ==== ACTIONS ====

@@ -1,6 +1,6 @@
 #include "raylib.h"
-#include "core.hpp"
-#include "rendering.hpp"
+#include "game/core.hpp"
+#include "render/rendering.hpp"
 
 class KeyboardController : public Controller {
 public:

@@ -4,7 +4,7 @@
 #include <cstdint>
 
 #include "raylib.h"
-#include "core.hpp"
+#include "game/core.hpp"
 
 // Owns the window and the assets: raylib needs the window open before loading textures
 class Renderer {

@@ -2,9 +2,9 @@
 #include <cstdint>
 #include <cstdio>
 
-#include "agent.hpp"
-#include "params.hpp"
-#include "reward.hpp"
+#include "rl/agent.hpp"
+#include "rl/params.hpp"
+#include "rl/reward.hpp"
 
 int main() {
     Rng   agent_rng = MakeRng(kStreamAgent);

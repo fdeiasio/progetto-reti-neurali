@@ -3,9 +3,9 @@
 #include <array>
 #include <cstdint>
 
-#include "config.hpp"
+#include "game/config.hpp"
 #include "params.hpp"
-#include "core.hpp"
+#include "game/core.hpp"
 
 namespace detail {
 constexpr uint32_t Pow(uint32_t base, int exp) {

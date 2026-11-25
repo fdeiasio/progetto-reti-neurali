@@ -2,8 +2,8 @@
 #include <cstdlib>
 
 #include "raylib.h"
-#include "agent.hpp"
-#include "rendering.hpp"
+#include "rl/agent.hpp"
+#include "render/rendering.hpp"
 
 int main() {
     Rng    agent_rng = MakeRng(kStreamAgent);

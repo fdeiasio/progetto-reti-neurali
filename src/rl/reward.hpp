@@ -2,9 +2,9 @@
 
 #include <cmath>
 
-#include "config.hpp"
+#include "game/config.hpp"
 #include "params.hpp"
-#include "core.hpp"
+#include "game/core.hpp"
 
 // Potential-based shaping: reward gamma * phi(next) - phi(prev)
 inline float Potential(const Lander& l) {

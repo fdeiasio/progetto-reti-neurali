@@ -1,5 +1,4 @@
 #include <algorithm>
-#include <cstdint>
 #include <cstdio>
 
 #include "rl/agent.hpp"
@@ -7,7 +6,7 @@
 #include "rl/reward.hpp"
 
 int main() {
-    Rng   agent_rng = MakeRng(kStreamAgent);
+    Rng    agent_rng{kStreamAgent};
     QAgent agent(agent_rng);
 
     float epsilon = kEpsilonStart;
@@ -15,7 +14,7 @@ int main() {
 
     for (int episode = 1; episode <= kMaxEpisodes; episode++) {
         // Episode e always starts from the same lander
-        Rng    rng    = MakeRng(kStreamLander, static_cast<std::uint32_t>(episode));
+        Rng    rng{kStreamLander, episode};
         Lander lander = RandomLander(rng);
 
         while (!lander.IsFinished()) {

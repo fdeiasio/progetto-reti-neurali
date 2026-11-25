@@ -66,8 +66,8 @@ bool Lander::IsTooFast() const      { return std::hypot(vx, vy) >= kVelThreshold
 bool Lander::IsTooAngled() const    { return std::fabs(theta) >= kAngleThreshold; }
 
 Lander RandomLander(Rng& rng) {
-    const float x = Uniform(rng, kLanderMinX, kLanderMaxX);
-    const float y = Uniform(rng, kLanderMinY, kLanderMaxY);
+    const float x = rng.Uniform(kLanderMinX, kLanderMaxX);
+    const float y = rng.Uniform(kLanderMinY, kLanderMaxY);
     return Lander{x, y};
 }
 

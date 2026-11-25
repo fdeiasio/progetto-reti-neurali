@@ -20,12 +20,12 @@ std::size_t QAgent::GreedyAction(const Lander& state) {
     std::array<std::size_t, kNumActions> ties{};
     std::size_t n = 0;
     for (std::size_t a = 0; a < kNumActions; a++) if (q[a] == best) ties[n++] = a;
-    return ties[UniformInt(rng_, 0, n)];
+    return ties[rng_.UniformInt(0, n)];
 }
 
 std::size_t QAgent::ChooseAction(const Lander& state, float epsilon) {
-    if (Uniform(rng_, 0, 1) < epsilon) {
-        return UniformInt(rng_, 0, kNumActions);
+    if (rng_.Uniform(0, 1) < epsilon) {
+        return rng_.UniformInt(0, kNumActions);
     }
     return GreedyAction(state);
 }

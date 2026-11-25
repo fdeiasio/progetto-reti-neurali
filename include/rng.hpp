@@ -13,6 +13,7 @@ using Rng = std::mt19937;
 // Independent streams: add a new id here rather than sharing one Rng
 enum RngStream : uint32_t {
     kStreamLander = 0,
+    kStreamAgent  = 1,  // exploration and tie-breaking
 };
 
 // Stream `id`, optionally varied by `salt` (e.g. the episode number)

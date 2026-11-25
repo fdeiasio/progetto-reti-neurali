@@ -56,3 +56,17 @@ inline constexpr int kTextFontSize  = 32;
 // absorbs the shift between tilings. A state activates one tile per tiling.
 inline constexpr int kTilings     = 8;
 inline constexpr int kTilesPerDim = 8;
+// ========================== REWARD =======================
+
+inline constexpr float kGamma = 0.99f;  // discount, also used by the shaping below
+
+inline constexpr float kRewardWin   =  100;
+inline constexpr float kRewardCrash = -100;  // any other way of finishing
+// Per step. Must exceed (1 - kGamma) * worst potential (about 0.08) so standing still never pays
+inline constexpr float kRewardStep  = -0.1f;
+
+// Shaping: potential = -(dist * d + vel * v + angle * a), each term normalised to about [0, 1]:
+// d = distance to the pad / world width, v = speed / kMaxSpeed, a = |theta| / kMaxAngle
+inline constexpr float kShapeDist  = 10;
+inline constexpr float kShapeVel   = 5;
+inline constexpr float kShapeAngle = 2;

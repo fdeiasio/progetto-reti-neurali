@@ -2,7 +2,6 @@
 
 #include "config.hpp"
 #include "core.hpp"
-#include "som.hpp"
 
 
 // ==== AGENT ====

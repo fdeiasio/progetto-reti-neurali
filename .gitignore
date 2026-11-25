@@ -2,4 +2,3 @@
 /bin/
 *.o
 /raylib/lib/*.so*
-som.bin*

@@ -1,7 +1,6 @@
 #include "raylib.h"
 #include "core.hpp"
 #include "rendering.hpp"
-#include "som.hpp"
 
 namespace {
 
@@ -20,11 +19,7 @@ int main() {
     const Renderer gameWindow;
 
     Rng lander_rng = MakeRng(kStreamLander);
-    Rng som_rng    = MakeRng(kStreamSom);
-    
     Lander lander = RandomLander(lander_rng);
-    SelfOrganizingMap som(som_rng);
-    uint32_t step = 0;
 
     while (!gameWindow.ShouldClose()) {
         GameInput input = controller.GetInput(lander);
@@ -35,10 +30,6 @@ int main() {
         }
 
         lander.Update(input);
-        if (!IsFinished(lander.status)) {  // a finished lander repeats one frozen state
-            som.Update(StateVector(lander), step);
-            if (++step % 30 == 0) som.Dump();  // twice a second at 60 FPS, for bin/viewsom
-        }
         gameWindow.Draw(lander);
     }
 }

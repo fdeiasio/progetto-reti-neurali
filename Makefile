@@ -7,7 +7,7 @@ RENDER_OBJ := $(patsubst %.cpp,build/%.o,$(wildcard src/render/*.cpp))
 CORE_OBJ   := $(patsubst %.cpp,build/%.o,$(wildcard src/game/*.cpp src/rl/*.cpp))
 APP_OBJ    := $(patsubst %.cpp,build/%.o,$(wildcard app/*.cpp))
 
-all: bin/game bin/watch bin/train
+all: bin/game bin/watch bin/train bin/eval
 
 # One object per .cpp; the .d files make a header change rebuild only what includes it
 build/%.o: %.cpp
@@ -18,7 +18,7 @@ bin/game bin/watch: bin/%: build/app/%.o $(CORE_OBJ) $(RENDER_OBJ)
 	@mkdir -p bin
 	$(CXX) $^ -o $@ $(LIBS)
 
-bin/train: build/app/train.o $(CORE_OBJ)
+bin/train bin/eval: bin/%: build/app/%.o $(CORE_OBJ)
 	@mkdir -p bin
 	$(CXX) $^ -o $@
 
@@ -28,6 +28,9 @@ run: bin/game
 train: bin/train
 	./bin/train
 
+eval: bin/eval
+	./bin/eval
+
 watch: bin/watch
 	./bin/watch
 
@@ -36,4 +39,4 @@ clean:
 
 -include $(CORE_OBJ:.o=.d) $(RENDER_OBJ:.o=.d) $(APP_OBJ:.o=.d)
 
-.PHONY: all run train watch clean
+.PHONY: all run train eval watch clean

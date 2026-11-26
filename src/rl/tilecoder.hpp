@@ -18,7 +18,7 @@ constexpr uint32_t Pow(uint32_t base, int exp) {
 // Maps a lander state to the tiles it activates, one per tiling
 class TileCoder {
 public:
-    static constexpr int kDims = 5;  // x, y, vx, vy, theta
+    static constexpr int kDims = 5;  // dx, height, vx, vy, theta
 
     static constexpr uint32_t kTilesPerTiling = detail::Pow(kTilesPerDim + 1, kDims);
     static constexpr uint32_t kNumTiles = kTilings * kTilesPerTiling;

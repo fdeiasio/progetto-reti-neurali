@@ -32,7 +32,7 @@ public:
     std::size_t GreedyAction(const Lander& state);
     std::size_t ChooseAction(const Lander& state, float epsilon);
 
-    void Update(const Lander& state, std::size_t action, float reward, const Lander& next);
+    void Update(const Lander& state, std::size_t action, float reward, const Lander& next, float alpha);
 
     bool Save(const char* path = kWeightsPath) const;
     bool Load(const char* path = kWeightsPath);

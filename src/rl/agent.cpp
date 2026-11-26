@@ -30,7 +30,7 @@ std::size_t QAgent::ChooseAction(const Lander& state, float epsilon) {
     return GreedyAction(state);
 }
 
-void QAgent::Update(const Lander& state, std::size_t action, float reward, const Lander& next) {
+void QAgent::Update(const Lander& state, std::size_t action, float reward, const Lander& next, float alpha) {
     const auto tiles = TileCoder::Encode(state);
 
     float target = reward;
@@ -39,7 +39,7 @@ void QAgent::Update(const Lander& state, std::size_t action, float reward, const
         target += kGamma * *std::max_element(q.begin(), q.end());
     }
 
-    const float step = kAlpha / kTilings * (target - QValues(tiles)[action]);
+    const float step = alpha / kTilings * (target - QValues(tiles)[action]);
     float* w = &weights_[action * TileCoder::kNumTiles];
     for (uint32_t tile : tiles) w[tile] += step;
 }

@@ -1,19 +1,36 @@
 #include <algorithm>
+#include <cmath>
 #include <cstdio>
 
 #include "tilecoder.hpp"
 
 namespace {
-float Unit(float v, float lo, float hi) { return std::clamp((v - lo) / (hi - lo), 0.0f, 1.0f); }
+// Clamps v to [lo, hi], rescales it to [0, 1], then applies `warp`, a monotonic map of [0, 1] onto itself
+template <typename Fn>
+float Warp(float v, float lo, float hi, Fn warp) {
+    return warp(std::clamp((v - lo) / (hi - lo), 0.0f, 1.0f));
+}
+
+// Linear within `scale` of `center`, logarithmic beyond: the resolution near the
+// target is set by `scale`, not by the range. Both in [0, 1] units.
+auto AsinhAround(float center, float scale) {
+    return [=](float u) {
+        const float lo = std::asinh(-center / scale);
+        const float hi = std::asinh((1 - center) / scale);
+        return (std::asinh((u - center) / scale) - lo) / (hi - lo);
+    };
+}
 }  // namespace
 
 TileCoder::Features TileCoder::Normalize(const Lander& l) {
+    const float padCentre    = (kWinStart + kWinEnd) / 2;
+    const float padHalfWidth = (kWinEnd - kWinStart) / 2;
     return {
-        Unit(l.x,     0,          kWorldWidth),
-        Unit(l.y,     0,          kGroundHeight),
-        Unit(l.vx,    -kMaxSpeed, kMaxSpeed),
-        Unit(l.vy,    -kMaxSpeed, kMaxSpeed),
-        Unit(l.theta, -kMaxAngle, kMaxAngle),
+        Warp(l.x,                  0,          kWorldWidth,    AsinhAround(padCentre / kWorldWidth, padHalfWidth / kWorldWidth)),
+        Warp(kGroundHeight - l.y,  0,          kGroundHeight,  AsinhAround(0, kLanderHeight / kGroundHeight)),
+        Warp(l.vx,                 -kMaxSpeed, kMaxSpeed,      AsinhAround(0.5f, kVelThreshold / 2 / (2 * kMaxSpeed))),
+        Warp(l.vy,                 -kMaxSpeed, kMaxSpeed,      AsinhAround(0.5f, kVelThreshold / 2 / (2 * kMaxSpeed))),
+        Warp(l.theta,              -kMaxAngle, kMaxAngle,      AsinhAround(0.5f, kAngleThreshold / 2 / (2 * kMaxAngle))),
     };
 }
 

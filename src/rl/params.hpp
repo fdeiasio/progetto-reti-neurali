@@ -1,5 +1,10 @@
 #pragma once
 
+#include <algorithm>
+#include <cmath>
+
+#include "game/config.hpp"
+
 // Hyperparameters of the agent and its training: the values to tune.
 // The game itself lives in config.hpp.
 
@@ -13,24 +18,39 @@ inline constexpr int kTilesPerDim = 8;
 
 inline constexpr float kGamma = 0.99f;  // discount, also used by the shaping below
 
-inline constexpr float kRewardWin   =  100;
-inline constexpr float kRewardCrash = -100;  // any other way of finishing
-// Must exceed (1 - kGamma) * worst potential (~0.08), or standing still pays
-inline constexpr float kRewardStep  = -0.1f;
+inline constexpr float kRewardWin   =  10;
+inline constexpr float kRewardCrash = -10;  // any other way of finishing
+// Must exceed (1 - kGamma) * worst potential (~0.008), or standing still pays
+inline constexpr float kRewardStep  = -0.01f;
 
 // potential = -(dist * d + vel * v + angle * a)
 // d: distance to the pad / world width, v: speed / kMaxSpeed, a: |theta| / kMaxAngle
-inline constexpr float kShapeDist  = 10;
-inline constexpr float kShapeVel   = 5;
-inline constexpr float kShapeAngle = 2;
+inline constexpr float kShapeDist  = 1;
+inline constexpr float kShapeVel   = 0.5f;
+inline constexpr float kShapeAngle = 0.2f;
 
 // ========================== LEARNING =====================
 
-// Split evenly over the active tiles
-inline constexpr float kAlpha = 0.1f;
+// Split evenly over the active tiles; decays linearly to kAlphaMin over kAlphaEpisodes, then stays there
+inline constexpr float kAlphaStart    = 0.1f;
+inline constexpr float kAlphaMin      = 0.001f;
+inline constexpr int   kAlphaEpisodes = 1000000;
 
 // ========================== EXPLORATION ==================
 
-inline constexpr float kEpsilonStart = 1.0f;
-inline constexpr float kEpsilonMin   = 0.05f;
-inline constexpr float kEpsilonDecay = 0.9995f;  // per episode
+// Epsilon decays exponentially to kEpsilonMin over kEpsilonEpisodes, then stays there
+inline constexpr float kEpsilonStart    = 1.0f;
+inline constexpr float kEpsilonMin      = 0.01f;
+inline constexpr int   kEpsilonEpisodes = 400000;
+
+// ========================== SCHEDULES ====================
+
+inline float Epsilon(int episode) {
+    const float progress = static_cast<float>(episode) / kEpsilonEpisodes;
+    return std::max(kEpsilonMin, kEpsilonStart * std::pow(kEpsilonMin / kEpsilonStart, progress));
+}
+
+inline float Alpha(int episode) {
+    const float progress = std::min(1.0f, static_cast<float>(episode) / kAlphaEpisodes);
+    return kAlphaStart - (kAlphaStart - kAlphaMin) * progress;
+}

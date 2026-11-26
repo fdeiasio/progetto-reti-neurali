@@ -22,8 +22,8 @@ inline constexpr float kDeltaTime = 1.0f / kMaxFps;
 inline constexpr float kGravity   = 120;
 inline constexpr float kThrust    = 200;
 inline constexpr float kTorque    = 1;
-inline constexpr float kMaxSpeed  = 600;  
-inline constexpr float kMaxAngle  = 45;  
+inline constexpr float kMaxSpeed  = 400;
+inline constexpr float kMaxAngle  = 45;
 
 // ========================== LANDING ======================
 inline constexpr float kGroundHeight   = 918;
@@ -39,6 +39,6 @@ inline constexpr int kTitleFontSize  = 64;
 inline constexpr int kTextFontSize   = 32;
 
 // ========================== TRAINING =====================
-inline constexpr int         kMaxEpisodes = 20000;
-inline constexpr int         kReportEvery = 500;  // episodes per progress line
+inline constexpr int         kMaxEpisodes = 1000000;
+inline constexpr int         kReportEvery = 10000;  // episodes per progress line
 inline constexpr const char* kWeightsPath = "weights/agent.bin";

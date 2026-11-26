@@ -1,7 +1,7 @@
 #include "rng.hpp"
 
-Rng::Rng(int id, int salt) {
-    std::seed_seq seed{static_cast<uint32_t>(kMasterSeed), static_cast<uint32_t>(id), static_cast<uint32_t>(salt)};
+Rng::Rng(uint32_t master, int stream, int salt) {
+    std::seed_seq seed{master, static_cast<uint32_t>(stream), static_cast<uint32_t>(salt)};
     engine_.seed(seed);
 }
 

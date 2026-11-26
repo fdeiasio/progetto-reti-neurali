@@ -6,8 +6,10 @@
 #include "render/rendering.hpp"
 
 int main() {
-    Rng    agent_rng{kStreamAgent};
+    const RngFactory rngs{kMasterSeed};
+    Rng agent_rng = rngs.Create(kStreamAgent);
     QAgent agent(agent_rng);
+    
     if (!agent.Load()) {
         std::fprintf(stderr, "cannot load %s (run make train first)\n", kWeightsPath);
         exit(1);
@@ -17,7 +19,7 @@ int main() {
 
     const Renderer gameWindow;
 
-    Rng    lander_rng{kStreamLander, 1'000'000};
+    Rng lander_rng = rngs.Create(kStreamLander, 1'000'000);
     Lander lander     = RandomLander(lander_rng);
 
     while (!gameWindow.ShouldClose()) {

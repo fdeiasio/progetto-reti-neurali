@@ -14,7 +14,8 @@ static const KeyboardController controller;
 int main() {
     const Renderer gameWindow;
 
-    Rng lander_rng{kStreamLander};
+    const RngFactory rngs{kMasterSeed};
+    Rng lander_rng = rngs.Create(kStreamLander);
     Lander lander = RandomLander(lander_rng);
 
     while (!gameWindow.ShouldClose()) {

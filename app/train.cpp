@@ -7,15 +7,16 @@
 #include "rl/reward.hpp"
 
 int main() {
-    Rng    agent_rng{kStreamAgent};
+    const RngFactory rngs{kMasterSeed};
+    Rng  agent_rng = rngs.Create(kStreamAgent);
     QAgent agent(agent_rng);
 
     int wins = 0;
 
     for (int episode = 1; episode <= kMaxEpisodes; episode++) {
         // Episode e always starts from the same lander
-        Rng    rng{kStreamLander, episode};
-        Lander lander = RandomLander(rng);
+        Rng lander_rng = rngs.Create(kStreamLander, episode);
+        Lander lander  = RandomLander(lander_rng);
 
         const float epsilon = Epsilon(episode);
         const float alpha   = Alpha(episode);
@@ -28,7 +29,7 @@ int main() {
             agent.Update(prev, action, Reward(prev, lander), lander, alpha);
         }
 
-        wins += lander.status == Status::Won;
+        wins += (lander.status == Status::Won);
 
         if (episode % kReportEvery == 0) {
             std::printf("episode %6d  success %5.1f%%  epsilon %.3f\n", episode,

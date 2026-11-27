@@ -12,11 +12,11 @@ TileCoder::Features TileCoder::Normalize(const Lander& l) {
     const float fall = (-l.vy + std::sqrt(l.vy * l.vy + 2 * kGravity * h)) / kGravity;
     const float landDx = l.x + l.vx * fall - kPadCenter;
     return {
-        math::SignedSqrt(landDx, kLandRange),
-        math::Sqrt01(h, kGroundHeight),
-        math::SignedSqrt(l.vx, kMaxSpeed),
-        math::SignedSqrt(l.vy, kMaxSpeed),
-        math::Unit(l.theta, -kMaxAngle, kMaxAngle),
+        math::Warp(landDx, -kLandRange,  kLandRange,    math::SignedSqrt),
+        math::Warp(h,                0,  kGroundHeight, math::Sqrt),
+        math::Warp(l.vx,    -kMaxSpeed,  kMaxSpeed,     math::SignedSqrt),
+        math::Warp(l.vy,    -kMaxSpeed,  kMaxSpeed,     math::SignedSqrt),
+        math::Warp(l.theta, -kMaxAngle,  kMaxAngle,     math::SignedSqrt),
     };
 }
 

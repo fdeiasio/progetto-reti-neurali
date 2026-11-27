@@ -12,10 +12,16 @@ constexpr T Pow(T base, int exp) {
     return result;
 }
 
-// Clamps v to [lo, hi] and rescales it to [0, 1]
-inline float Unit(float v, float lo, float hi) { return std::clamp((v - lo) / (hi - lo), 0.0f, 1.0f); }
+inline float Sqrt(float t) { return std::sqrt(t); }
 
-inline float Sqrt01(float v, float range)     { return std::sqrt(Unit(v, 0, range)); }
-inline float SignedSqrt(float v, float range) { return 0.5f + std::copysign(0.5f * Sqrt01(std::fabs(v), range), v); }
+inline float SignedSqrt(float t) {
+    const float x = 2 * t - 1;
+    return 0.5f + 0.5f * std::copysign(std::sqrt(std::fabs(x)), x);
+}
+
+template <class Curve>
+float Warp(float v, float lo, float hi, Curve curve) {
+    return curve(std::clamp((v - lo) / (hi - lo), 0.0f, 1.0f));
+}
 
 }  // namespace math

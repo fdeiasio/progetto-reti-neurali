@@ -3,7 +3,6 @@
 #include <filesystem>
 
 #include "agent.hpp"
-#include "reward.hpp"
 
 std::array<float, kNumActions> QAgent::QValues(const TileCoder::Tiles& tiles) const {
     std::array<float, kNumActions> q{};
@@ -31,16 +30,16 @@ std::size_t QAgent::ChooseAction(const Lander& state, float epsilon) {
     return GreedyAction(state);
 }
 
-void QAgent::Update(const Lander& state, std::size_t action, const Lander& next) {
+void QAgent::Update(const Lander& state, std::size_t action, RewardFn reward, const Lander& next, float alpha) {
     const auto tiles = TileCoder::Encode(state);
 
-    float target = Reward(state, next);
+    float target = reward(state, next);
     if (!next.IsFinished()) {
         const auto q = QValues(TileCoder::Encode(next));
         target += kGammaSkip * *std::max_element(q.begin(), q.end());
     }
 
-    const float step = kAlpha / static_cast<float>(kTilings) * (target - QValues(tiles)[action]);
+    const float step = alpha / static_cast<float>(kTilings) * (target - QValues(tiles)[action]);
     float* w = &weights_[action * TileCoder::kNumTiles];
     for (std::size_t tile : tiles) w[tile] += step;
 }

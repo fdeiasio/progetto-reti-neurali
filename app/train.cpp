@@ -2,6 +2,7 @@
 
 #include "rl/agent.hpp"
 #include "rl/params.hpp"
+#include "rl/reward.hpp"
 
 const RngFactory rngs{kMasterSeed};
 
@@ -20,7 +21,7 @@ int main() {
             const std::size_t action = agent.ChooseAction(lander, Epsilon(episode));
             lander.Update(kActions[action], kFrameSkip);
             
-            agent.Update(start, action, lander);
+            agent.Update(start, action, Reward, lander, Alpha(episode));
         }
 
         wins += (lander.status == Status::Won);

@@ -20,6 +20,9 @@ inline constexpr std::array<GameInput, 6> kActions = {{
 }};
 inline constexpr std::size_t kNumActions = kActions.size();
 
+// Reward of one decision: the state it started from and the state it reached
+using RewardFn = float (*)(const Lander& prev, const Lander& next);
+
 // ==== Q-LEARNER ====
 class QAgent {
 public:
@@ -31,7 +34,7 @@ public:
     std::size_t GreedyAction(const Lander& state);
     std::size_t ChooseAction(const Lander& state, float epsilon);
 
-    void Update(const Lander& state, std::size_t action, const Lander& next);
+    void Update(const Lander& state, std::size_t action, RewardFn reward, const Lander& next, float alpha);
 
     bool Save(const char* path = kWeightsPath) const;
     bool Load(const char* path = kWeightsPath);

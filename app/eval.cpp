@@ -3,7 +3,7 @@
 #include "rl/agent.hpp"
 
 constexpr int kEvalSalt     = 2000000;
-constexpr int kEvalEpisodes = 2000;
+constexpr int kEvalEpisodes = 200000;
 
 const RngFactory rngs{kMasterSeed};
 
@@ -19,12 +19,12 @@ int main() {
     for (int i = 0; i < kEvalEpisodes; i++) {
         Rng lander_rng = rngs.Create(kStreamLander, kEvalSalt + i);
         Lander lander = RandomLander(lander_rng);
-        
+
         while (!lander.IsFinished()) {
             GameInput input = kActions[agent.GreedyAction(lander)];
             lander.Update(input, kFrameSkip);
         }
-        
+
         wins += (lander.status == Status::Won);
     }
 

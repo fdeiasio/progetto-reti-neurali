@@ -31,6 +31,7 @@ inline constexpr float kMaxAngle  = 45;
 inline constexpr float kGroundHeight   = 918;
 inline constexpr float kWinStart       = 1140;
 inline constexpr float kWinEnd         = 1285;
+inline constexpr float kPadCenter      = (kWinStart + kWinEnd) / 2;
 inline constexpr float kVelThreshold   = 100;
 inline constexpr float kAngleThreshold = 15;
 

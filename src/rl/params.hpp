@@ -12,6 +12,10 @@
 // ========================== TILE CODING ==================
 inline constexpr std::size_t kTilings     = 8;
 inline constexpr std::size_t kTilesPerDim = 8;
+inline constexpr float       kLandRange   = 1000;
+
+// ========================== FRAME SKIP ===================
+inline constexpr int kFrameSkip = 4;
 
 // ========================== REWARD =======================
 inline constexpr float kGamma       = 0.99f;

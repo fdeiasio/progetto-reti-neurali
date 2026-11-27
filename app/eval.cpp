@@ -6,10 +6,10 @@
 constexpr int kEvalSalt     = 2000000;
 constexpr int kEvalEpisodes = 2000;
 
-int main() {
-    const RngFactory rngs{kMasterSeed};
-    Rng agent_rng = rngs.Create(kStreamAgent);
+const RngFactory rngs{kMasterSeed};
 
+int main() {
+    Rng agent_rng = rngs.Create(kStreamAgent);
     QAgent agent(agent_rng);
     if (!agent.Load()) {
         std::fprintf(stderr, "cannot load %s (run make train first)\n", kWeightsPath);
@@ -17,13 +17,15 @@ int main() {
     }
 
     int wins = 0;
-
     for (int i = 0; i < kEvalEpisodes; i++) {
         Rng lander_rng = rngs.Create(kStreamLander, kEvalSalt + i);
         Lander lander = RandomLander(lander_rng);
+        
         while (!lander.IsFinished()) {
-            lander.Update(kActions[agent.GreedyAction(lander)]);
+            GameInput input = kActions[agent.GreedyAction(lander)];
+            lander.Update(input, kFrameSkip);
         }
+        
         wins += (lander.status == Status::Won);
     }
 

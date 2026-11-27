@@ -5,6 +5,7 @@
 #include <cstddef>
 
 #include "game/config.hpp"
+#include "game/math.hpp"
 
 // Hyperparameters of the agent and its training: the values to tune.
 // The game itself lives in config.hpp.
@@ -15,10 +16,11 @@ inline constexpr std::size_t kTilesPerDim = 8;
 inline constexpr float       kLandRange   = 1000;
 
 // ========================== FRAME SKIP ===================
-inline constexpr int kFrameSkip = 4;
+inline constexpr int kFrameSkip = 6;
 
 // ========================== REWARD =======================
 inline constexpr float kGamma       = 0.99f;
+inline constexpr float kGammaSkip   = math::Pow(kGamma, kFrameSkip);
 inline constexpr float kRewardWin   =  10;
 inline constexpr float kRewardCrash = -10;
 inline constexpr float kRewardStep  = -0.01f;
@@ -27,14 +29,7 @@ inline constexpr float kShapeVel    = 0.5f;
 inline constexpr float kShapeAngle  = 0.2f;
 
 // ========================== LEARNING =====================
-inline constexpr float kAlphaStart    = 0.1f;
-inline constexpr float kAlphaMin      = 0.001f;
-inline constexpr int   kAlphaEpisodes = 1000000;
-
-inline float Alpha(int episode) {
-    const float progress = std::min(1.0f, static_cast<float>(episode) / kAlphaEpisodes);
-    return kAlphaStart - (kAlphaStart - kAlphaMin) * progress;
-}
+inline constexpr float kAlpha = 0.1f;
 
 // ========================== EXPLORATION ==================
 inline constexpr float kEpsilonStart    = 1.0f;

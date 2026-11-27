@@ -6,17 +6,16 @@
 #include "params.hpp"
 #include "game/core.hpp"
 
-// Potential-based shaping: reward gamma * phi(next) - phi(prev)
+// Reward of one decision (kFrameSkip frames); potential-based shaping: gamma^k * phi(next) - phi(prev)
 inline float Potential(const Lander& l) {
-    const float padX = (kWinStart + kWinEnd) / 2;
-    const float d    = std::hypot(l.x - padX, l.y - kGroundHeight) / kWorldWidth;
+    const float d    = std::hypot(l.x - kPadCenter, l.y - kGroundHeight) / kWorldWidth;
     const float v    = std::hypot(l.vx, l.vy) / kMaxSpeed;
     const float a    = std::fabs(l.theta) / kMaxAngle;
     return -(kShapeDist * d + kShapeVel * v + kShapeAngle * a);
 }
 
 inline float Reward(const Lander& prev, const Lander& next) {
-    float r = kRewardStep + kGamma * Potential(next) - Potential(prev);
+    float r = kRewardStep * kFrameSkip + kGammaSkip * Potential(next) - Potential(prev);
     if (next.status == Status::Won)       r += kRewardWin;
     else if (next.status == Status::Lost) r += kRewardCrash;
     return r;

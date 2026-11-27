@@ -5,17 +5,19 @@
 #include "tilecoder.hpp"
 
 namespace {
-// Clamps v to [lo, hi] and rescales it to [0, 1]
-float Unit(float v, float lo, float hi) { return std::clamp((v - lo) / (hi - lo), 0.0f, 1.0f); }
+constexpr std::size_t kShiftMul[TileCoder::kDims] = {1, 3, 5, 7, 2};
 }  // namespace
 
 TileCoder::Features TileCoder::Normalize(const Lander& l) {
+    const float h = kGroundHeight - l.y;
+    const float fall = (-l.vy + std::sqrt(l.vy * l.vy + 2 * kGravity * h)) / kGravity;
+    const float landDx = l.x + l.vx * fall - kPadCenter;
     return {
-        Unit(l.x,                 0,          kWorldWidth),
-        Unit(kGroundHeight - l.y, 0,          kGroundHeight),
-        Unit(l.vx,                -kMaxSpeed, kMaxSpeed),
-        Unit(l.vy,                -kMaxSpeed, kMaxSpeed),
-        Unit(l.theta,             -kMaxAngle, kMaxAngle),
+        math::SignedSqrt(landDx, kLandRange),
+        math::Sqrt01(h, kGroundHeight),
+        math::SignedSqrt(l.vx, kMaxSpeed),
+        math::SignedSqrt(l.vy, kMaxSpeed),
+        math::Unit(l.theta, -kMaxAngle, kMaxAngle),
     };
 }
 
@@ -24,8 +26,7 @@ TileCoder::Tiles TileCoder::Encode(const Features& f) {
     for (std::size_t t = 0; t < kTilings; t++) {
         std::size_t index = 0;
         for (std::size_t d = 0; d < kDims; d++) {
-            // odd multiples per dimension so the shifts do not line up
-            const float shift = static_cast<float>((t * (2 * d + 1)) % kTilings) / static_cast<float>(kTilings);
+            const float shift = static_cast<float>((t * kShiftMul[d]) % kTilings) / static_cast<float>(kTilings);
             const auto  cell  = std::min(static_cast<std::size_t>(f[d] * static_cast<float>(kTilesPerDim) + shift), kTilesPerDim);
             index = index * (kTilesPerDim + 1) + cell;
         }

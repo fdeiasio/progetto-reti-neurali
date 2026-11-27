@@ -79,3 +79,7 @@ void Lander::Update(GameInput input) {
     UpdateFuel(*this, input);
     status = NextStatus(*this, input);
 }
+
+void Lander::Update(GameInput input, int frames) {
+    for (int i = 0; i < frames; i++) Update(input);
+}

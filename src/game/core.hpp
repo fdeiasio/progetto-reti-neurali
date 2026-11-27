@@ -25,6 +25,7 @@ struct Lander {
     Lander(float x0, float y0) : x(x0), y(y0) {}
 
     void Update(GameInput input);
+    void Update(GameInput input, int frames);
 
     bool IsFinished() const;
     bool HasFuel() const;
@@ -37,11 +38,3 @@ struct Lander {
 
 // Lander at a random point inside the start boundary; same seed, same sequence
 Lander RandomLander(Rng& rng);
-
-// ==== CONTROLLER ====
-// Whatever plays the game: the keyboard or the agent
-class Controller {
-public:
-    virtual ~Controller() = default;
-    virtual GameInput GetInput(const Lander& lander) const = 0;
-};

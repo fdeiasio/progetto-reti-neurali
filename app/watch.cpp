@@ -5,31 +5,31 @@
 #include "rl/agent.hpp"
 #include "render/rendering.hpp"
 
+const RngFactory rngs{kMasterSeed};
+
 int main() {
-    const RngFactory rngs{kMasterSeed};
     Rng agent_rng = rngs.Create(kStreamAgent);
     QAgent agent(agent_rng);
-    
     if (!agent.Load()) {
         std::fprintf(stderr, "cannot load %s (run make train first)\n", kWeightsPath);
         exit(1);
     }
 
-    const AgentController controller(agent);
-
     const Renderer gameWindow;
 
     Rng lander_rng = rngs.Create(kStreamLander, 1'000'000);
-    Lander lander     = RandomLander(lander_rng);
-
+    Lander lander  = RandomLander(lander_rng);
+    
+    GameInput input;
     while (!gameWindow.ShouldClose()) {
-        GameInput input = controller.GetInput(lander);
-
+        if (frame++ % kFrameSkip == 0)
+            input = kActions[agent.GreedyAction(lander)];
+        
         if (lander.IsFinished() && IsKeyPressed(KEY_SPACE)) [[unlikely]] {
             lander = RandomLander(lander_rng);
             continue;
         }
-
+        
         lander.Update(input);
         gameWindow.Draw(lander);
     }

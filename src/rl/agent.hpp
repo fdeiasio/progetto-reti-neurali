@@ -32,7 +32,7 @@ public:
     std::size_t GreedyAction(const Lander& state);
     std::size_t ChooseAction(const Lander& state, float epsilon);
 
-    void Update(const Lander& state, std::size_t action, float reward, const Lander& next, float alpha);
+    void Update(const Lander& state, std::size_t action, const Lander& next);
 
     bool Save(const char* path = kWeightsPath) const;
     bool Load(const char* path = kWeightsPath);
@@ -43,17 +43,4 @@ private:
 
     std::vector<float> weights_; 
     Rng&               rng_;
-};
-
-// ==== AGENT ====
-class AgentController : public Controller {
-public:
-    explicit AgentController(QAgent& agent) : agent_(agent) {}
-
-    GameInput GetInput(const Lander& lander) const override {
-        return kActions[agent_.GreedyAction(lander)];
-    }
-
-private:
-    QAgent& agent_;
 };

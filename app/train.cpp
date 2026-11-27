@@ -1,10 +1,7 @@
-#include <algorithm>
-#include <cmath>
 #include <cstdio>
 
 #include "rl/agent.hpp"
 #include "rl/params.hpp"
-#include "rl/reward.hpp"
 
 const RngFactory rngs{kMasterSeed};
 

@@ -4,7 +4,6 @@
 #include <cmath>
 #include <cstddef>
 
-#include "game/config.hpp"
 #include "game/math.hpp"
 
 // Hyperparameters of the agent and its training: the values to tune.

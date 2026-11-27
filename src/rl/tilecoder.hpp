@@ -3,7 +3,6 @@
 #include <array>
 #include <cstddef>
 
-#include "game/config.hpp"
 #include "params.hpp"
 #include "game/core.hpp"
 #include "game/math.hpp"

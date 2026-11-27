@@ -1,5 +1,4 @@
 #include <cstdio>
-#include <cstdlib>
 
 #include "raylib.h"
 #include "rl/agent.hpp"
@@ -12,7 +11,7 @@ int main() {
     QAgent agent(agent_rng);
     if (!agent.Load()) {
         std::fprintf(stderr, "cannot load %s (run make train first)\n", kWeightsPath);
-        exit(1);
+        return 1;
     }
 
     const Renderer gameWindow;
@@ -21,6 +20,7 @@ int main() {
     Lander lander  = RandomLander(lander_rng);
     
     GameInput input;
+    int frame = 0;
     while (!gameWindow.ShouldClose()) {
         if (frame++ % kFrameSkip == 0)
             input = kActions[agent.GreedyAction(lander)];

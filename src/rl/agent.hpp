@@ -4,7 +4,6 @@
 #include <cstddef>
 #include <vector>
 
-#include "game/config.hpp"
 #include "params.hpp"
 #include "game/core.hpp"
 #include "game/rng.hpp"

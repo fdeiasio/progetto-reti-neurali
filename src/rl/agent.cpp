@@ -8,7 +8,7 @@ std::array<float, kNumActions> QAgent::QValues(const TileCoder::Tiles& tiles) co
     std::array<float, kNumActions> q{};
     for (std::size_t a = 0; a < kNumActions; a++) {
         const float* w = &weights_[a * TileCoder::kNumTiles];
-        for (uint32_t tile : tiles) q[a] += w[tile];
+        for (std::size_t tile : tiles) q[a] += w[tile];
     }
     return q;
 }
@@ -39,9 +39,9 @@ void QAgent::Update(const Lander& state, std::size_t action, float reward, const
         target += kGamma * *std::max_element(q.begin(), q.end());
     }
 
-    const float step = alpha / kTilings * (target - QValues(tiles)[action]);
+    const float step = alpha / static_cast<float>(kTilings) * (target - QValues(tiles)[action]);
     float* w = &weights_[action * TileCoder::kNumTiles];
-    for (uint32_t tile : tiles) w[tile] += step;
+    for (std::size_t tile : tiles) w[tile] += step;
 }
 
 bool QAgent::Save(const char* path) const {

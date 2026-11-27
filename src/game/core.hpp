@@ -19,7 +19,7 @@ struct Lander {
     float    vx     = 0;
     float    vy     = 0;
     float    theta  = kLanderInitAngle;
-    uint32_t fuel   = kLanderInitFuel;
+    int      fuel   = kLanderInitFuel;
     Status   status = Status::Idle;
 
     Lander(float x0, float y0) : x(x0), y(y0) {}

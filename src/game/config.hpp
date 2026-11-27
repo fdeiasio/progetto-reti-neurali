@@ -1,7 +1,9 @@
 #pragma once
 
+#include <cstdint>
+
 // ========================== RNG ==========================
-inline constexpr int kMasterSeed = 42;
+inline constexpr uint32_t kMasterSeed = 42;
 
 // ========================== WINDOW =======================
 inline constexpr int         kWorldWidth  = 1920;

@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstddef>
 
 #include "game/config.hpp"
 
@@ -9,8 +10,8 @@
 // The game itself lives in config.hpp.
 
 // ========================== TILE CODING ==================
-inline constexpr int kTilings     = 8;
-inline constexpr int kTilesPerDim = 8;
+inline constexpr std::size_t kTilings     = 8;
+inline constexpr std::size_t kTilesPerDim = 8;
 
 // ========================== REWARD =======================
 inline constexpr float kGamma       = 0.99f;

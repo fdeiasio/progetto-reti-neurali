@@ -4,7 +4,7 @@
 #include "rl/agent.hpp"
 #include "render/rendering.hpp"
 
-const RngFactory rngs{kMasterSeed};
+const RngFactory rngs{kMasterSeed + 2};
 
 int main() {
     Rng agent_rng = rngs.Create(kStreamAgent);
@@ -16,7 +16,7 @@ int main() {
 
     const Renderer gameWindow;
 
-    Rng lander_rng = rngs.Create(kStreamLander, 1'000'000);
+    Rng lander_rng = rngs.Create(kStreamLander);
     Lander lander  = RandomLander(lander_rng);
     
     GameInput input;

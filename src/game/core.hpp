@@ -35,5 +35,4 @@ struct Lander {
     bool IsTooAngled() const;
 };
 
-// Lander at a random point inside the start boundary; same seed, same sequence
 Lander RandomLander(Rng& rng);

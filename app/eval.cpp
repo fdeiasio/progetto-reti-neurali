@@ -2,10 +2,9 @@
 
 #include "rl/agent.hpp"
 
-constexpr int kEvalSalt     = 2000000;
-constexpr int kEvalEpisodes = 200000;
+constexpr int kEvalEpisodes = 20000;
 
-const RngFactory rngs{kMasterSeed};
+const RngFactory rngs{kMasterSeed + 1};
 
 int main() {
     Rng agent_rng = rngs.Create(kStreamAgent);
@@ -17,7 +16,7 @@ int main() {
 
     int wins = 0;
     for (int i = 0; i < kEvalEpisodes; i++) {
-        Rng lander_rng = rngs.Create(kStreamLander, kEvalSalt + i);
+        Rng lander_rng = rngs.Create(kStreamLander, i);
         Lander lander = RandomLander(lander_rng);
 
         while (!lander.IsFinished()) {

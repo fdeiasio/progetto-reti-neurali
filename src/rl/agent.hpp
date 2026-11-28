@@ -20,7 +20,6 @@ inline constexpr std::array<GameInput, 6> kActions = {{
 }};
 inline constexpr std::size_t kNumActions = kActions.size();
 
-// Reward of one decision: the state it started from and the state it reached
 using RewardFn = float (*)(const Lander& prev, const Lander& next);
 
 // ==== Q-LEARNER ====
@@ -40,7 +39,6 @@ public:
     bool Load(const char* path = kWeightsPath);
 
 private:
-    // Value of every action for the given active tiles
     std::array<float, kNumActions> QValues(const TileCoder::Tiles& tiles) const;
 
     std::vector<float> weights_; 

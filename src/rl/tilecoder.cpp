@@ -9,8 +9,10 @@ constexpr std::size_t kShiftMul[TileCoder::kDims] = {1, 3, 5, 7, 2};
 
 TileCoder::Features TileCoder::Normalize(const Lander& l) {
     const float h = kGroundHeight - l.y;
-    const float fall = (-l.vy + std::sqrt(l.vy * l.vy + 2 * kGravity * h)) / kGravity;
-    const float landDx = l.x + l.vx * fall - kPadCenter;
+    
+    const float kLandRange = 1000;    
+    const float fallTime   = (-l.vy + std::sqrt(l.vy * l.vy + 2 * kGravity * h)) / kGravity;
+    const float landDx     = l.x + l.vx * fallTime - kPadCenter;
     return {
         math::Warp(landDx, -kLandRange,  kLandRange,    math::SignedSqrt),
         math::Warp(h,                0,  kGroundHeight, math::Sqrt),

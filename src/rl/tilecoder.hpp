@@ -9,11 +9,6 @@
 
 class TileCoder {
 public:
-    static constexpr std::size_t kDims = 5;  
-
-    static constexpr std::size_t kTilesPerTiling = math::Pow(kTilesPerDim + 1, kDims);
-    static constexpr std::size_t kNumTiles       = kTilings * kTilesPerTiling;
-
     using Features = std::array<float, kDims>; 
     using Tiles    = std::array<std::size_t, kTilings>; 
 

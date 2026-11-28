@@ -26,7 +26,7 @@ using RewardFn = float (*)(const Lander& prev, const Lander& next);
 class QAgent {
 public:
     explicit QAgent(Rng& rng) 
-        : weights_(kNumActions * TileCoder::kNumTiles, 0.0f)
+        : weights_(kNumActions * kNumTiles, 0.0f)
         , rng_(rng) 
     {}
 

@@ -4,7 +4,13 @@
 #include "tilecoder.hpp"
 
 namespace {
-constexpr std::size_t kShiftMul[TileCoder::kDims] = {1, 3, 5, 7, 2};
+constexpr auto kShifts = [] {
+    std::array<std::array<float, kDims>, kTilings> s{};
+    for (std::size_t t = 0; t < kTilings; t++)
+        for (std::size_t d = 0; d < kDims; d++)
+            s[t][d] = static_cast<float>((t * kShiftMul[d]) % kTilings) / kTilings;
+    return s;
+}();
 }  // namespace
 
 TileCoder::Features TileCoder::Normalize(const Lander& l) {
@@ -28,8 +34,7 @@ TileCoder::Tiles TileCoder::Encode(const Features& f) {
     for (std::size_t t = 0; t < kTilings; t++) {
         std::size_t index = 0;
         for (std::size_t d = 0; d < kDims; d++) {
-            const float shift = static_cast<float>((t * kShiftMul[d]) % kTilings) / static_cast<float>(kTilings);
-            const auto  cell  = std::min(static_cast<std::size_t>(f[d] * static_cast<float>(kTilesPerDim) + shift), kTilesPerDim);
+            const auto cell = std::min(static_cast<std::size_t>(f[d] * static_cast<float>(kTilesPerDim) + kShifts[t][d]), kTilesPerDim);
             index = index * (kTilesPerDim + 1) + cell;
         }
         tiles[t] = t * kTilesPerTiling + index;

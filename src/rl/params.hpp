@@ -10,8 +10,13 @@
 // The game itself lives in config.hpp.
 
 // ========================== TILE CODING ==================
-inline constexpr std::size_t kTilings     = 16;
-inline constexpr std::size_t kTilesPerDim = 8;
+inline constexpr std::size_t kTilings         = 16;
+inline constexpr std::size_t kTilesPerDim     = 8;
+static constexpr std::size_t kDims            = 5;  
+inline constexpr std::size_t kShiftMul[kDims] = {1, 3, 5, 7, 9};
+static constexpr std::size_t kTilesPerTiling  = math::Pow(kTilesPerDim + 1, kDims);
+static constexpr std::size_t kNumTiles        = kTilings * kTilesPerTiling;
+
 
 // ========================== FRAME SKIP ===================
 inline constexpr int kFrameSkip = 6;

@@ -10,9 +10,8 @@
 // The game itself lives in config.hpp.
 
 // ========================== TILE CODING ==================
-inline constexpr std::size_t kTilings     = 8;
+inline constexpr std::size_t kTilings     = 16;
 inline constexpr std::size_t kTilesPerDim = 8;
-inline constexpr float       kLandRange   = 1000;
 
 // ========================== FRAME SKIP ===================
 inline constexpr int kFrameSkip = 6;
@@ -28,7 +27,7 @@ inline constexpr float kShapeVel    = 0.5f;
 inline constexpr float kShapeAngle  = 0.2f;
 
 // ========================== LEARNING =====================
-inline constexpr float kAlphaStart    = 0.1f;
+inline constexpr float kAlphaStart    = 0.2f;
 inline constexpr float kAlphaMin      = 0.001f;
 inline constexpr int   kAlphaEpisodes = 1000000;
 

@@ -17,22 +17,21 @@ inline constexpr std::size_t kShiftMul[kDims] = {1, 3, 5, 7, 9};
 static constexpr std::size_t kTilesPerTiling  = math::Pow(kTilesPerDim + 1, kDims);
 static constexpr std::size_t kNumTiles        = kTilings * kTilesPerTiling;
 
-
 // ========================== FRAME SKIP ===================
 inline constexpr int kFrameSkip = 6;
 
 // ========================== REWARD =======================
-inline constexpr float kGamma       = 0.99f;
-inline constexpr float kGammaSkip   = math::Pow(kGamma, kFrameSkip);
+inline constexpr float kGamma       =  0.99f;
+inline constexpr float kGammaSkip   =  math::Pow(kGamma, kFrameSkip);
 inline constexpr float kRewardWin   =  10;
 inline constexpr float kRewardCrash = -10;
 inline constexpr float kRewardStep  = -0.01f;
-inline constexpr float kShapeDist   = 1;
-inline constexpr float kShapeVel    = 0.5f;
-inline constexpr float kShapeAngle  = 0.2f;
+inline constexpr float kShapeDist   =  1;
+inline constexpr float kShapeVel    =  0.5f;
+inline constexpr float kShapeAngle  =  0.2f;
 
 // ========================== LEARNING =====================
-inline constexpr float kAlphaStart    = 0.2f;
+inline constexpr float kAlphaStart    = 0.5f;
 inline constexpr float kAlphaMin      = 0.001f;
 inline constexpr int   kAlphaEpisodes = 1000000;
 

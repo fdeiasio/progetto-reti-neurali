@@ -12,3 +12,9 @@ float Rng::Uniform(float lo, float hi) {
 std::size_t Rng::UniformInt(std::size_t lo, std::size_t hi) {
     return lo + engine_() % (hi - lo);
 }
+
+float Rng::Normal(float mu, float sigma) {
+    // TODO: implement it in a portable way
+    std::normal_distribution<float> normal(mu, sigma);
+    return normal(engine_);
+}

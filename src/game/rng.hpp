@@ -15,8 +15,10 @@ public:
 
     float       Uniform(float lo, float hi);
     std::size_t UniformInt(std::size_t lo, std::size_t hi);
+    float       Normal(float mu, float sigma);
 
 private:
+    // TODO: remove dependency from mt19937
     std::mt19937 engine_;
 };
 

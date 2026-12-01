@@ -1,21 +1,25 @@
 #include <cstdio>
+#include <cstring>
 
 #include "raylib.h"
-#include "rl/agent.hpp"
+#include "rl/dq/dqagent.hpp"
+#include "rl/reward.hpp"
+#include "rl/q/qagent.hpp"
 #include "render/rendering.hpp"
 
 const RngFactory rngs{kMasterSeed + 2};
 
-int main() {
-    Rng agent_rng = rngs.Create(kStreamAgent);
-    QAgent agent(agent_rng);
+template <class AgentT>
+int Watch() {
+    Rng    agent_rng = rngs.Create(kStreamAgent);
+    AgentT agent(agent_rng);
+
     if (!agent.Load()) {
-        std::fprintf(stderr, "cannot load %s (run make train first)\n", kWeightsPath);
+        std::fprintf(stderr, "cannot load %s (run make train first)\n", AgentT::kWeightsPath);
         return 1;
     }
 
     const Renderer gameWindow;
-
     Rng lander_rng = rngs.Create(kStreamLander);
     Lander lander  = RandomLander(lander_rng);
     
@@ -33,4 +37,13 @@ int main() {
         lander.Update(input);
         gameWindow.Draw(lander);
     }
+    return 0;
+}
+
+int main(int argc, char** argv) {
+    const char* name = argc > 1 ? argv[1] : "q";
+    if (std::strcmp(name, "q")  == 0) return Watch<QAgent>();
+    if (std::strcmp(name, "dq") == 0) return Watch<DQAgent>();
+    std::fprintf(stderr, "unknown agent '%s' (use q or dq)\n", name);
+    return 1;
 }

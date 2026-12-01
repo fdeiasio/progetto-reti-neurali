@@ -6,14 +6,14 @@ Q-learning with linear weights over those tiles picks the action.
 
 1. **Random starts.** *(done)* A new `Lander` starts from a random position
    (`RandomLander`), so the agent does not learn a single trajectory.
-2. **Actions.** *(done)* `kActions` in `agent.hpp` lists the possible inputs
+2. **Actions.** *(done)* `kActions` in `actions.hpp` lists the possible inputs
    (nothing, thrust, left, right, thrust+left, thrust+right), so an action is
    an index.
 3. **Reward.** *(done)* `Reward(prev, next)` in `reward.hpp` scores one
    decision (`kFrameSkip` frames, see step 6): big positive reward for landing
    on the pad, big negative for any other finish, a small cost per step so a
    fast win is worth more, and potential-based shaping (closer to the pad,
-   slower, more upright) in between. Constants are in `params.hpp`.
+   slower, more upright) in between. Constants are in `reward.cpp`.
 4. **Tile coding.** *(done)* `TileCoder` maps a `Lander` to `kTilings`
    active tiles over the landing offset, height, vx, vy and theta. The landing
    offset is where the lander would touch down relative to the pad centre if

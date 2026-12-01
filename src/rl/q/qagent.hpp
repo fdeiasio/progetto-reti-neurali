@@ -1,32 +1,25 @@
 #pragma once
 
-#include <array>
 #include <cstddef>
 #include <vector>
 
-#include "params.hpp"
+#include "rl/actions.hpp"
+#include "rl/features.hpp"
+#include "qparams.hpp"
+#include "tilecoder.hpp"
 #include "game/core.hpp"
 #include "game/rng.hpp"
-#include "tilecoder.hpp"
-
-// ==== ACTIONS ====
-inline constexpr std::array<GameInput, 6> kActions = {{
-    {false, false, false},  // nothing
-    {false, false, true },  // thrust
-    {true,  false, false},  // left
-    {false, true,  false},  // right
-    {true,  false, true },  // thrust + left
-    {false, true,  true },  // thrust + right
-}};
-inline constexpr std::size_t kNumActions = kActions.size();
-
-using RewardFn = float (*)(const Lander& prev, const Lander& next);
 
 // ==== Q-LEARNER ====
 class QAgent {
 public:
+    static constexpr int         kMaxEpisodes = q::kMaxEpisodes;
+    static constexpr const char* kWeightsPath = q::kWeightsPath;
+    static float Alpha(int episode)   { return q::Alpha(episode); }
+    static float Epsilon(int episode) { return q::Epsilon(episode); }
+
     explicit QAgent(Rng& rng) 
-        : weights_(kNumActions * kNumTiles, 0.0f)
+        : weights_(kNumActions * q::kNumTiles, 0.0f)
         , rng_(rng) 
     {}
 
@@ -40,6 +33,7 @@ public:
 
 private:
     std::vector<float> QValues(const TileCoder::Tiles& tiles) const;
+    float              QValue(const TileCoder::Tiles& tiles, std::size_t action) const;
 
     std::vector<float> weights_; 
     Rng&               rng_;

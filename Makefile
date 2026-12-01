@@ -4,7 +4,7 @@ LIBS     = ./raylib/lib/libraylib.a -lGL -lm -lpthread -ldl -lrt -lX11
 
 # Only src/render uses raylib, so training links without it
 RENDER_OBJ := $(patsubst %.cpp,build/%.o,$(wildcard src/render/*.cpp))
-CORE_OBJ   := $(patsubst %.cpp,build/%.o,$(wildcard src/game/*.cpp src/rl/*.cpp))
+CORE_OBJ   := $(patsubst %.cpp,build/%.o,$(wildcard src/game/*.cpp src/rl/*.cpp src/rl/*/*.cpp))
 APP_OBJ    := $(patsubst %.cpp,build/%.o,$(wildcard app/*.cpp))
 
 all: bin/game bin/watch bin/train bin/eval

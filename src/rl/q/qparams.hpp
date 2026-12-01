@@ -4,31 +4,18 @@
 #include <cmath>
 #include <cstddef>
 
+#include "rl/features.hpp"
 #include "game/math.hpp"
 
-// Hyperparameters of the agent and its training: the values to tune.
-// The game itself lives in config.hpp.
+// Hyperparameters of the tile-coding Q-learning agent.
+namespace q {
 
 // ========================== TILE CODING ==================
 inline constexpr std::size_t kTilings         = 16;
 inline constexpr std::size_t kTilesPerDim     = 8;
-static constexpr std::size_t kDims            = 5;  
 inline constexpr std::size_t kShiftMul[kDims] = {1, 3, 5, 7, 9};
-static constexpr std::size_t kTilesPerTiling  = math::Pow(kTilesPerDim + 1, kDims);
-static constexpr std::size_t kNumTiles        = kTilings * kTilesPerTiling;
-
-// ========================== FRAME SKIP ===================
-inline constexpr int kFrameSkip = 6;
-
-// ========================== REWARD =======================
-inline constexpr float kGamma       =  0.99f;
-inline constexpr float kGammaSkip   =  math::Pow(kGamma, kFrameSkip);
-inline constexpr float kRewardWin   =  10;
-inline constexpr float kRewardCrash = -10;
-inline constexpr float kRewardStep  = -0.01f;
-inline constexpr float kShapeDist   =  1;
-inline constexpr float kShapeVel    =  0.5f;
-inline constexpr float kShapeAngle  =  0.2f;
+inline constexpr std::size_t kTilesPerTiling  = math::Pow(kTilesPerDim + 1, kDims);
+inline constexpr std::size_t kNumTiles        = kTilings * kTilesPerTiling;
 
 // ========================== LEARNING =====================
 inline constexpr float kAlphaStart    = 0.5f;
@@ -52,5 +39,6 @@ inline float Epsilon(int episode) {
 
 // ========================== TRAINING =====================
 inline constexpr int         kMaxEpisodes = 1000000;
-inline constexpr int         kReportEvery = 10000;  // episodes per progress line
 inline constexpr const char* kWeightsPath = "weights/agent.bin";
+
+}  // namespace q

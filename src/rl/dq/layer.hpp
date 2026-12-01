@@ -1,0 +1,31 @@
+#pragma once
+
+#include <cstddef>
+#include <vector>
+
+#include "game/rng.hpp"
+
+class Layer {
+public:
+    Layer(std::size_t input_size, std::size_t output_size, Rng& rng, bool use_relu = true);
+
+    std::vector<float> Forward(const std::vector<float>& input);
+    std::vector<float> Backward(const std::vector<float>& output_grad);
+
+    void ZeroGrad();
+
+    void SgdStep(float learning_rate, std::size_t batch_size);
+
+private:
+    std::size_t input_size_;
+    std::size_t output_size_;
+    bool        use_relu_;
+
+    std::vector<float> weights_;
+    std::vector<float> biases_;
+    std::vector<float> weight_grads_;
+    std::vector<float> bias_grads_;
+
+    std::vector<float> last_input_;
+    std::vector<float> last_output_;
+};

@@ -39,7 +39,7 @@ public:
     bool Load(const char* path = kWeightsPath);
 
 private:
-    std::array<float, kNumActions> QValues(const TileCoder::Tiles& tiles) const;
+    std::vector<float> QValues(const TileCoder::Tiles& tiles) const;
 
     std::vector<float> weights_; 
     Rng&               rng_;

@@ -30,7 +30,7 @@ TileCoder::Features TileCoder::Normalize(const Lander& l) {
 }
 
 TileCoder::Tiles TileCoder::Encode(const Features& f) {
-    Tiles tiles{};
+    Tiles tiles(kTilings);
     for (std::size_t t = 0; t < kTilings; t++) {
         std::size_t index = 0;
         for (std::size_t d = 0; d < kDims; d++) {

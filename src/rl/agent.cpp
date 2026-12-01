@@ -4,8 +4,8 @@
 
 #include "agent.hpp"
 
-std::array<float, kNumActions> QAgent::QValues(const TileCoder::Tiles& tiles) const {
-    std::array<float, kNumActions> q{};
+std::vector<float> QAgent::QValues(const TileCoder::Tiles& tiles) const {
+    std::vector<float> q(kNumActions, 0.0f);
     for (std::size_t a = 0; a < kNumActions; a++) {
         const float* w = &weights_[a * kNumTiles];
         for (std::size_t tile : tiles) q[a] += w[tile];
@@ -17,7 +17,7 @@ std::size_t QAgent::GreedyAction(const Lander& state) {
     const auto  q    = QValues(TileCoder::Encode(state));
     const float best = *std::max_element(q.begin(), q.end());
 
-    std::array<std::size_t, kNumActions> ties{};
+    std::vector<std::size_t> ties(kNumActions);
     std::size_t n = 0;
     for (std::size_t a = 0; a < kNumActions; a++) if (q[a] == best) ties[n++] = a;
     return ties[rng_.UniformInt(0, n)];

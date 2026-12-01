@@ -2,6 +2,7 @@
 
 #include <array>
 #include <cstddef>
+#include <vector>
 
 #include "params.hpp"
 #include "game/core.hpp"
@@ -9,8 +10,8 @@
 
 class TileCoder {
 public:
-    using Features = std::array<float, kDims>; 
-    using Tiles    = std::array<std::size_t, kTilings>; 
+    using Features = std::vector<float>; 
+    using Tiles    = std::vector<std::size_t>; 
 
     static Features Normalize(const Lander& l);
     static Tiles    Encode(const Features& f);

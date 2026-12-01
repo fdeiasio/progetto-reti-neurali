@@ -2,6 +2,7 @@
 
 #include <array>
 #include <cstdint>
+#include <vector>
 
 #include "raylib.h"
 #include "game/core.hpp"
@@ -27,6 +28,6 @@ public:
 
 private:
     Texture2D                            background_{};
-    std::array<Texture2D, kSpriteCount>  sprites_{};
+    std::vector<Texture2D>               sprites_ = std::vector<Texture2D>(kSpriteCount);
     Font                                 font_{};
 };

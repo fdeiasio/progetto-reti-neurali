@@ -25,19 +25,22 @@ bin/train bin/eval: bin/%: build/app/%.o $(CORE_OBJ)
 run: bin/game
 	./bin/game
 
-# make train-q / train-dq (same for eval and watch); the agent name is passed to the binary
-train-%: bin/train
-	./bin/train $*
+# make train dq / make eval dq: the words after the app name are passed to it (default: q)
+APPS := train eval watch
+ifneq ($(filter $(APPS),$(MAKECMDGOALS)),)
+APP_ARGS := $(filter-out $(APPS),$(MAKECMDGOALS))
+ARGS     := $(or $(APP_ARGS),q)
+$(APP_ARGS):;@:
+endif
 
-eval-%: bin/eval
-	./bin/eval $*
+train: bin/train
+	./bin/train $(ARGS)
 
-watch-%: bin/watch
-	./bin/watch $*
+eval: bin/eval
+	./bin/eval $(ARGS)
 
-train: train-q
-eval:  eval-q
-watch: watch-q
+watch: bin/watch
+	./bin/watch $(ARGS)
 
 clean:
 	rm -rf bin build

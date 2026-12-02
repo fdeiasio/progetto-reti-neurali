@@ -7,6 +7,8 @@
 enum RngStream {
     kStreamLander = 0,
     kStreamAgent  = 1,
+    kStreamInit   = 2,
+    kStreamReplay = 3,
 };
 
 class Rng {

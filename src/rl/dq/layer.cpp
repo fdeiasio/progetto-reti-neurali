@@ -60,3 +60,13 @@ void Layer::SgdStep(float learning_rate, std::size_t batch_size) {
     for (std::size_t i = 0; i < weights_.size(); i++) weights_[i] -= scale * weight_grads_[i];
     for (std::size_t i = 0; i < biases_.size();  i++) biases_[i]  -= scale * bias_grads_[i];
 }
+
+bool Layer::Save(std::FILE* file) const {
+    return std::fwrite(weights_.data(), sizeof(float), weights_.size(), file) == weights_.size()
+        && std::fwrite(biases_.data(),  sizeof(float), biases_.size(),  file) == biases_.size();
+}
+
+bool Layer::Load(std::FILE* file) {
+    return std::fread(weights_.data(), sizeof(float), weights_.size(), file) == weights_.size()
+        && std::fread(biases_.data(),  sizeof(float), biases_.size(),  file) == biases_.size();
+}

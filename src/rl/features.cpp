@@ -18,3 +18,9 @@ Features Normalize(const Lander& l) {
         math::Warp(l.theta,    -kMaxAngle,  kMaxAngle,     math::SignedSqrt),
     };
 }
+
+Features NormalizeSigned(const Lander& l) {
+    Features features = Normalize(l);
+    for (float& value : features) value = 2.0f * value - 1.0f;
+    return features;
+}

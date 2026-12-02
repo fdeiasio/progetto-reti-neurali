@@ -39,6 +39,7 @@ inline float Epsilon(int episode) {
 
 // ========================== TRAINING =====================
 inline constexpr int         kMaxEpisodes = 1000000;
+inline constexpr int         kReportEvery = 10000;  // episodes per progress line
 inline constexpr const char* kWeightsPath = "weights/agent.bin";
 
 }  // namespace q

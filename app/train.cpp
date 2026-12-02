@@ -5,8 +5,6 @@
 #include "rl/q/qagent.hpp"
 #include "rl/reward.hpp"
 
-constexpr int kReportEvery = 10000;  // episodes per progress line
-
 const RngFactory rngs{kMasterSeed};
 
 template <class AgentT>
@@ -30,9 +28,9 @@ int Train() {
 
         wins += (lander.status == Status::Won);
 
-        if (episode % kReportEvery == 0) {
+        if (episode % AgentT::kReportEvery == 0) {
             std::printf("episode %6d  success %5.1f%%  epsilon %.3f\n", episode,
-                        100.0f * static_cast<float>(wins) / kReportEvery, static_cast<double>(AgentT::Epsilon(episode)));
+                        100.0f * static_cast<float>(wins) / AgentT::kReportEvery, static_cast<double>(AgentT::Epsilon(episode)));
             wins = 0;
             agent.Save();
         }

@@ -2,6 +2,8 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstddef>
+#include <vector>
 
 namespace math {
 
@@ -13,6 +15,10 @@ constexpr T Pow(T base, int exp) {
 }
 
 inline float Sqrt(float t) { return std::sqrt(t); }
+
+inline std::size_t Argmax(const std::vector<float>& values) {
+    return static_cast<std::size_t>(std::max_element(values.begin(), values.end()) - values.begin());
+}
 
 inline float SignedSqrt(float t) {
     const float x = 2 * t - 1;

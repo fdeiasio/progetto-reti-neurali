@@ -25,14 +25,19 @@ bin/train bin/eval: bin/%: build/app/%.o $(CORE_OBJ)
 run: bin/game
 	./bin/game
 
-train: bin/train
-	./bin/train
+# make train-q / train-dq (same for eval and watch); the agent name is passed to the binary
+train-%: bin/train
+	./bin/train $*
 
-eval: bin/eval
-	./bin/eval
+eval-%: bin/eval
+	./bin/eval $*
 
-watch: bin/watch
-	./bin/watch
+watch-%: bin/watch
+	./bin/watch $*
+
+train: train-q
+eval:  eval-q
+watch: watch-q
 
 clean:
 	rm -rf bin build

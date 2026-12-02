@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstddef>
+#include <cstdio>
 #include <vector>
 
 #include "game/rng.hpp"
@@ -15,6 +16,9 @@ public:
     void ZeroGrad();
 
     void SgdStep(float learning_rate, std::size_t batch_size);
+
+    bool Save(std::FILE* file) const;
+    bool Load(std::FILE* file);
 
 private:
     std::size_t input_size_;

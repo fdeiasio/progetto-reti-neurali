@@ -14,6 +14,7 @@
 class QAgent {
 public:
     static constexpr int         kMaxEpisodes = q::kMaxEpisodes;
+    static constexpr int         kReportEvery = q::kReportEvery;
     static constexpr const char* kWeightsPath = q::kWeightsPath;
     static float Alpha(int episode)   { return q::Alpha(episode); }
     static float Epsilon(int episode) { return q::Epsilon(episode); }

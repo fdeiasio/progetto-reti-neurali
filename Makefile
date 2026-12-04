@@ -1,7 +1,6 @@
 CXX = g++
 
-# -fno-finite-math-only: without it Adam's sqrt turns denormals into NaN
-OPTFLAGS  = -O3 -march=native -ffast-math -fno-finite-math-only
+OPTFLAGS  = -O3 -march=native -ffast-math
 DBGFLAGS  = -g -fno-omit-frame-pointer
 WARNFLAGS = -Wall -Wextra -Wpedantic -Werror
 CXXFLAGS  = -std=c++17 $(OPTFLAGS) $(DBGFLAGS) $(WARNFLAGS) -I./src -I./raylib/include -MMD -MP
@@ -9,7 +8,7 @@ LIBS      = ./raylib/lib/libraylib.a -lGL -lm -lpthread -ldl -lrt -lX11
 
 obj = $(patsubst %.cpp,build/%.o,$(wildcard $(1)))
 
-CORE_OBJ   := $(call obj,src/game/*.cpp src/rl/*.cpp src/rl/*/*.cpp)
+CORE_OBJ   := $(call obj,src/shared/*.cpp src/game/*.cpp src/rl/*.cpp src/rl/*/*.cpp)
 RENDER_OBJ := $(call obj,src/render/*.cpp)
 APP_OBJ    := $(call obj,app/*.cpp)
 

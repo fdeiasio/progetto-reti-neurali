@@ -3,3 +3,4 @@
 *.o
 /raylib/lib/*.so*
 /weights/
+/perf/

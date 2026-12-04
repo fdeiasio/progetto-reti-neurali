@@ -1,6 +1,6 @@
 # Guide: finishing the project
 
-The game works (`make run`). What is left is an agent that learns to land:
+The game works (`make game`). What is left is an agent that learns to land:
 tile coding turns the continuous state into a set of active tiles, and
 Q-learning with linear weights over those tiles picks the action.
 

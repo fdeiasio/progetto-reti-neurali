@@ -4,7 +4,7 @@
 #include <vector>
 
 #include "rl/features.hpp"
-#include "game/rng.hpp"
+#include "shared/rng.hpp"
 
 struct Transition {
     Features    state;

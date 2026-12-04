@@ -1,7 +1,9 @@
 #include <algorithm>
+#include <cmath>
 
 #include "layer.hpp"
-#include "game/math.hpp"
+#include "dqparams.hpp"
+#include "shared/math.hpp"
 
 Layer::Layer(std::size_t input_size, std::size_t output_size, Rng& rng, bool use_relu)
     : input_size_(input_size), output_size_(output_size), use_relu_(use_relu)
@@ -9,6 +11,10 @@ Layer::Layer(std::size_t input_size, std::size_t output_size, Rng& rng, bool use
     , biases_(output_size, 0.0f)
     , weight_grads_(input_size * output_size, 0.0f)
     , bias_grads_(output_size, 0.0f)
+    , weight_mean_(input_size * output_size, 0.0f)
+    , weight_var_(input_size * output_size, 0.0f)
+    , bias_mean_(output_size, 0.0f)
+    , bias_var_(output_size, 0.0f)
     , last_input_(input_size)
     , last_output_(output_size)
 {
@@ -28,7 +34,7 @@ std::vector<float> Layer::Forward(const std::vector<float>& input) {
 
         output[neuron] = use_relu_ ? std::max(0.0f, sum) : sum;
     }
-    
+
     last_output_ = output;
     return output;
 }
@@ -37,9 +43,10 @@ std::vector<float> Layer::Backward(const std::vector<float>& output_grad) {
     std::vector<float> input_grad(input_size_, 0.0f);
 
     for (std::size_t neuron = 0; neuron < output_size_; neuron++) {
-        const float neuron_grad = (use_relu_ && last_output_[neuron] <= 0.0f) 
-            ? 0.0f 
+        const float neuron_grad = (use_relu_ && last_output_[neuron] <= 0.0f)
+            ? 0.0f
             : output_grad[neuron];
+        if (neuron_grad == 0.0f) continue;  // ReLU off, or an action not taken: adds nothing
 
         bias_grads_[neuron] += neuron_grad;
         for (std::size_t i = 0; i < input_size_; i++) {
@@ -55,10 +62,38 @@ void Layer::ZeroGrad() {
     std::fill(bias_grads_.begin(), bias_grads_.end(), 0.0f);
 }
 
+namespace {
+
+// Keeps sqrt's input normal: -ffast-math turns sqrt into rsqrtps, which reads denormals as 0 and gives inf, then NaN
+constexpr float kVarFloor = 1e-30f;
+
+void AdamUpdate(std::vector<float>& params, const std::vector<float>& grads,
+                std::vector<float>& mean, std::vector<float>& var,
+                float learning_rate, float batch_size, int step) {
+    const float mean_correction = 1.0f - std::pow(dq::kAdamBeta1, step);
+    const float var_correction  = 1.0f - std::pow(dq::kAdamBeta2, step);
+
+    for (std::size_t i = 0; i < params.size(); i++) {
+        const float grad = grads[i] / batch_size;
+        mean[i] = dq::kAdamBeta1 * mean[i] + (1.0f - dq::kAdamBeta1) * grad;
+        var[i]  = dq::kAdamBeta2 * var[i]  + (1.0f - dq::kAdamBeta2) * grad * grad;
+        params[i] -= learning_rate * (mean[i] / mean_correction) / (std::sqrt(var[i] / var_correction + kVarFloor) + dq::kAdamEpsilon);
+    }
+}
+
+}  // namespace
+
+void Layer::AdamStep(float learning_rate, std::size_t batch_size) {
+    adam_steps_++;
+    const float batch = static_cast<float>(batch_size);
+    AdamUpdate(weights_, weight_grads_, weight_mean_, weight_var_, learning_rate, batch, adam_steps_);
+    AdamUpdate(biases_,  bias_grads_,   bias_mean_,   bias_var_,   learning_rate, batch, adam_steps_);
+}
+
 void Layer::SgdStep(float learning_rate, std::size_t batch_size) {
-    const float scale = learning_rate / static_cast<float>(batch_size);
-    for (std::size_t i = 0; i < weights_.size(); i++) weights_[i] -= scale * weight_grads_[i];
-    for (std::size_t i = 0; i < biases_.size();  i++) biases_[i]  -= scale * bias_grads_[i];
+    const float step = learning_rate / static_cast<float>(batch_size);
+    for (std::size_t i = 0; i < weights_.size(); i++) weights_[i] -= step * weight_grads_[i];
+    for (std::size_t i = 0; i < biases_.size(); i++)  biases_[i]  -= step * bias_grads_[i];
 }
 
 bool Layer::Save(std::FILE* file) const {

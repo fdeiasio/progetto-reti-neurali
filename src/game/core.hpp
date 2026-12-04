@@ -20,6 +20,7 @@ struct Lander {
     int      fuel   = kLanderInitFuel;
     Status   status = Status::Idle;
 
+    Lander() = default;
     Lander(float x0, float y0) : x(x0), y(y0) {}
 
     void Update(GameInput input);

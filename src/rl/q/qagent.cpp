@@ -1,9 +1,17 @@
 #include <algorithm>
 #include <cstdio>
+#include <cstring>
 #include <filesystem>
 
-#include "rl/reward.hpp"
 #include "qagent.hpp"
+
+const TileCoder::Tiles& QAgent::TilesOf(const Lander& state) {
+    if (std::memcmp(&state, &cached_lander_, sizeof state) != 0) {
+        cached_lander_ = state;
+        cached_tiles_  = TileCoder::Encode(Normalize(state));
+    }
+    return cached_tiles_;
+}
 
 std::vector<float> QAgent::QValues(const TileCoder::Tiles& tiles) const {
     std::vector<float> q(kNumActions, 0.0f);
@@ -22,7 +30,7 @@ float QAgent::QValue(const TileCoder::Tiles& tiles, std::size_t action) const {
 }
 
 std::size_t QAgent::GreedyAction(const Lander& state) {
-    const auto  q    = QValues(TileCoder::Encode(Normalize(state)));
+    const auto  q    = QValues(TilesOf(state));
     const float best = *std::max_element(q.begin(), q.end());
 
     std::vector<std::size_t> ties(kNumActions);
@@ -39,12 +47,12 @@ std::size_t QAgent::ChooseAction(const Lander& state, float epsilon) {
 }
 
 void QAgent::Update(const Lander& state, std::size_t action, RewardFn reward, const Lander& next, float alpha) {
-    const auto tiles = TileCoder::Encode(Normalize(state));
+    const TileCoder::Tiles tiles = TilesOf(state);  // copy: TilesOf(next) overwrites the cache
 
-    float target = reward(state, next);
+    float target = reward(state, next, q::kGammaSkip);
     if (!next.IsFinished()) {
-        const auto q = QValues(TileCoder::Encode(Normalize(next)));
-        target += kGammaSkip * *std::max_element(q.begin(), q.end());
+        const auto q = QValues(TilesOf(next));
+        target += q::kGammaSkip * *std::max_element(q.begin(), q.end());
     }
 
     const float step = alpha / static_cast<float>(q::kTilings) * (target - QValue(tiles, action));

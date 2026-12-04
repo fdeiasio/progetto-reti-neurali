@@ -1,7 +1,7 @@
 #include <cmath>
 
 #include "features.hpp"
-#include "game/math.hpp"
+#include "shared/math.hpp"
 
 Features Normalize(const Lander& l) {
     const float h = kGroundHeight - l.y;

@@ -1,10 +1,9 @@
 #pragma once
 
 // ========================== WINDOW =======================
-inline constexpr int         kWorldWidth  = 1920;
-inline constexpr int         kWorldHeight = 1080;
-inline constexpr const char* kWindowTitle = "Lunar Lander";
-inline constexpr int         kMaxFps      = 60;
+inline constexpr int kWorldWidth  = 1920;
+inline constexpr int kWorldHeight = 1080;
+inline constexpr int kMaxFps      = 60;
 
 // ========================== LANDER =======================
 inline constexpr float kLanderMinX      = 200;
@@ -29,10 +28,4 @@ inline constexpr float kWinEnd         = 1285;
 inline constexpr float kPadCenter      = (kWinStart + kWinEnd) / 2;
 inline constexpr float kVelThreshold   = 100;
 inline constexpr float kAngleThreshold = 15;
-
-// ========================== RENDERING ====================
-inline constexpr float kLanderHeight  = 50;
-inline constexpr float kLanderWidth   = kLanderHeight;
-inline constexpr int   kTitleFontSize = 64;
-inline constexpr int   kTextFontSize  = 32;
 

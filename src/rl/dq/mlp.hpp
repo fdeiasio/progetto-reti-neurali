@@ -5,7 +5,7 @@
 #include <vector>
 
 #include "layer.hpp"
-#include "game/rng.hpp"
+#include "shared/rng.hpp"
 
 class Mlp {
 public:
@@ -16,6 +16,7 @@ public:
     void Backward(const std::vector<float>& output_grad);
 
     void ZeroGrad();
+    void AdamStep(float learning_rate, std::size_t batch_size);
     void SgdStep(float learning_rate, std::size_t batch_size);
 
     bool Save(const char* path) const;

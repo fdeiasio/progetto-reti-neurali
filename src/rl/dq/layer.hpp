@@ -4,7 +4,7 @@
 #include <cstdio>
 #include <vector>
 
-#include "game/rng.hpp"
+#include "shared/rng.hpp"
 
 class Layer {
 public:
@@ -15,6 +15,7 @@ public:
 
     void ZeroGrad();
 
+    void AdamStep(float learning_rate, std::size_t batch_size);
     void SgdStep(float learning_rate, std::size_t batch_size);
 
     bool Save(std::FILE* file) const;
@@ -29,6 +30,12 @@ private:
     std::vector<float> biases_;
     std::vector<float> weight_grads_;
     std::vector<float> bias_grads_;
+
+    std::vector<float> weight_mean_;
+    std::vector<float> weight_var_;
+    std::vector<float> bias_mean_;
+    std::vector<float> bias_var_;
+    int                adam_steps_ = 0;
 
     std::vector<float> last_input_;
     std::vector<float> last_output_;

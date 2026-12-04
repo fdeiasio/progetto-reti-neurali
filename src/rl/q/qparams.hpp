@@ -4,10 +4,10 @@
 #include <cmath>
 #include <cstddef>
 
+#include "rl/actions.hpp"
 #include "rl/features.hpp"
-#include "game/math.hpp"
+#include "shared/math.hpp"
 
-// Hyperparameters of the tile-coding Q-learning agent.
 namespace q {
 
 // ========================== TILE CODING ==================
@@ -18,6 +18,8 @@ inline constexpr std::size_t kTilesPerTiling  = math::Pow(kTilesPerDim + 1, kDim
 inline constexpr std::size_t kNumTiles        = kTilings * kTilesPerTiling;
 
 // ========================== LEARNING =====================
+inline constexpr float kGamma         = 0.99f;
+inline constexpr float kGammaSkip     = math::Pow(kGamma, kFrameSkip);
 inline constexpr float kAlphaStart    = 0.5f;
 inline constexpr float kAlphaMin      = 0.001f;
 inline constexpr int   kAlphaEpisodes = 1000000;
@@ -39,7 +41,7 @@ inline float Epsilon(int episode) {
 
 // ========================== TRAINING =====================
 inline constexpr int         kMaxEpisodes = 1000000;
-inline constexpr int         kReportEvery = 10000;  // episodes per progress line
-inline constexpr const char* kWeightsPath = "weights/agent.bin";
+inline constexpr int         kReportEvery = 10000;
+inline constexpr const char* kWeightsPath = "weights/q.bin";
 
 }  // namespace q

@@ -40,7 +40,7 @@ Q-learning with linear weights over those tiles picks the action.
    every `kReportEvery` episodes. `make eval` plays fixed episodes greedily
    and prints the success rate.
 7. **Save and load.** *(done)* The weights are written to `kWeightsPath`
-   (`weights/agent.bin`), so the game can load them.
+   (`weights/q.bin`), so the game can load them.
 8. **Watch.** *(done)* `make watch` shows the agent playing instead of the
    keyboard (space restarts), holding each action for `kFrameSkip` frames as
    in training.

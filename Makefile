@@ -12,7 +12,6 @@ CORE_OBJ   := $(call obj,src/shared/*.cpp src/game/*.cpp src/rl/*.cpp src/rl/*/*
 RENDER_OBJ := $(call obj,src/render/*.cpp)
 APP_OBJ    := $(call obj,app/*.cpp)
 
-# ========================== BUILD ========================
 all: bin/game bin/watch bin/train bin/eval
 
 build/%.o: %.cpp
@@ -29,7 +28,6 @@ bin/train bin/eval: bin/%: build/app/%.o $(CORE_OBJ)
 
 -include $(CORE_OBJ:.o=.d) $(RENDER_OBJ:.o=.d) $(APP_OBJ:.o=.d)
 
-# ========================== RUN ==========================
 # make train dq: words after the app name are its arguments (default: q)
 AGENT_APPS := train eval watch perf
 ifneq ($(filter $(AGENT_APPS),$(MAKECMDGOALS)),)

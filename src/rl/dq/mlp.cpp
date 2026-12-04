@@ -4,7 +4,9 @@
 
 #include "mlp.hpp"
 
-Mlp::Mlp(const std::size_t* layer_sizes, std::size_t count, Rng& rng) : layer_sizes_(layer_sizes, layer_sizes + count) {
+Mlp::Mlp(const std::size_t* layer_sizes, std::size_t count, Rng& rng) 
+    : layer_sizes_(layer_sizes, layer_sizes + count) 
+{
     assert(count >= 2);
 
     for (std::size_t i = 0; i + 1 < count; i++) {
@@ -26,6 +28,10 @@ void Mlp::Backward(const std::vector<float>& output_grad) {
 
 void Mlp::ZeroGrad() {
     for (Layer& layer : layers_) layer.ZeroGrad();
+}
+
+void Mlp::AdamStep(float learning_rate, std::size_t batch_size) {
+    for (Layer& layer : layers_) layer.AdamStep(learning_rate, batch_size);
 }
 
 void Mlp::SgdStep(float learning_rate, std::size_t batch_size) {

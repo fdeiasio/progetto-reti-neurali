@@ -2,15 +2,13 @@
 
 #include <cstddef>
 
-#include "rl/actions.hpp"
-#include "dqparams.hpp"
-#include "rl/replaybuffer.hpp"
-#include "rl/features.hpp"
-#include "mlp.hpp"
 #include "game/core.hpp"
-#include "game/rng.hpp"
+#include "rl/reward.hpp"
+#include "shared/rng.hpp"
+#include "dqparams.hpp"
+#include "mlp.hpp"
+#include "replaybuffer.hpp"
 
-// ==== DEEP Q-LEARNER ====
 class DQAgent {
 public:
     static constexpr int         kMaxEpisodes = dq::kMaxEpisodes;
@@ -19,7 +17,7 @@ public:
     static float Alpha(int episode)   { return dq::Alpha(episode); }
     static float Epsilon(int episode) { return dq::Epsilon(episode); }
 
-    explicit DQAgent(Rng& rng);
+    DQAgent();
     DQAgent(const DQAgent&)            = delete;
     DQAgent& operator=(const DQAgent&) = delete;
 
@@ -33,11 +31,15 @@ public:
 
 private:
     void TrainBatch(float learning_rate);
+    const Transition& SampleTransition();
 
     Rng          init_rng_;
     Rng          sample_rng_;
     Mlp          net_;
+    Mlp          target_;
     ReplayBuffer buffer_;
-    Rng&         rng_;
+    ReplayBuffer wins_;
+    ReplayBuffer crashes_;
+    Rng          rng_{kStreamAgent};
     std::size_t  steps_ = 0;
 };

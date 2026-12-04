@@ -13,7 +13,7 @@ constexpr auto kShifts = [] {
 }  // namespace
 
 TileCoder::Tiles TileCoder::Encode(const Features& f) {
-    Tiles tiles(q::kTilings);
+    Tiles tiles{};
     for (std::size_t t = 0; t < q::kTilings; t++) {
         std::size_t index = 0;
         for (std::size_t d = 0; d < kDims; d++) {

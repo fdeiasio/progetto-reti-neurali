@@ -1,12 +1,12 @@
+#include <random>
+
 #include "rng.hpp"
 
-Rng::Rng(uint32_t master, int stream, int salt) {
-    std::seed_seq seed{master, static_cast<uint32_t>(stream), static_cast<uint32_t>(salt)};
-    engine_.seed(seed);
-}
+Rng::Rng(RngStream stream)
+    : engine_{(uint64_t{kMasterSeed} << 32) ^ (uint64_t{static_cast<uint32_t>(stream)} << 24)} {}
 
 float Rng::Uniform(float lo, float hi) {
-    return lo + (hi - lo) * static_cast<float>(engine_() >> 8) * (1.0f / 16777216.0f);
+    return lo + (hi - lo) * static_cast<float>(engine_() >> 40) * (1.0f / 16777216.0f);
 }
 
 std::size_t Rng::UniformInt(std::size_t lo, std::size_t hi) {

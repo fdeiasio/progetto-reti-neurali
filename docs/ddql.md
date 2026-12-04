@@ -33,7 +33,7 @@ Each step checks the one before, so you never debug the agent and the maths toge
 1. **Layer forward.** Hand-computed 2→2 case with fixed weights. ReLU zeroes negatives, the linear layer does not.
 2. **Gradient check** (the most valuable test). Compare analytic `gw`, `gb` and `dx` with central finite differences, `(L(w+ε) − L(w−ε)) / 2ε`, on a small random net. Use a double-precision copy, or ε≈1e-3 with a relative error under about 1e-2 in float. Do it for the whole `Mlp`, not just one layer.
 3. **Overfit one batch.** Fit 32 fixed (state, target) pairs. Loss should go to about 0; if not, backward or the optimizer is broken.
-4. **Supervised distillation.** Sample a few hundred thousand lander states, label them with the existing tile-coder Q-values from `weights/agent.bin`, and regress the net onto them. This tests features, network size and learning rate against a known-good target, before RL noise is involved.
+4. **Supervised distillation.** Sample a few hundred thousand lander states, label them with the existing tile-coder Q-values from `weights/q.bin`, and regress the net onto them. This tests features, network size and learning rate against a known-good target, before RL noise is involved.
 5. **Replay buffer and target net.** Ring wraparound, sampling bounds. After `CopyFrom`, outputs match exactly.
 6. **Tiny RL sanity.** A narrow start range, to check it learns anything at all.
 7. **Full run.** Several seeds (1, 2, 3, 42), report mean and worst as in `report.md`, using the same eval harness (`kEvalSalt`) so the comparison with 99.92% is fair.

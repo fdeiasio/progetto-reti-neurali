@@ -1,9 +1,16 @@
+#include <array>
 #include <cmath>
 #include <string>
 
 #include "rendering.hpp"
 
 namespace {
+
+constexpr const char* kWindowTitle   = "Lunar Lander";
+constexpr float       kLanderHeight  = 50;
+constexpr float       kLanderWidth   = kLanderHeight;
+constexpr int         kTitleFontSize = 64;
+constexpr int         kTextFontSize  = 32;
 
 constexpr std::array<const char*, Renderer::kSpriteCount> kSpritePaths = {
     "assets/sprite_0.png",
@@ -66,7 +73,7 @@ void DrawEndScreen(const Font& font, const char* title, const char* subtitle) {
     DrawTextEx(font, subtitle, subtitle_pos, kTextFontSize, 0, WHITE);
 }
 
-void DrawFuelDisplay(const Font& font, uint32_t fuel) {
+void DrawFuelDisplay(const Font& font, int fuel) {
     const std::string text = "Fuel: " + std::to_string(fuel);
     DrawTextEx(font, text.c_str(), Vector2{0, 0}, kTextFontSize, 0, WHITE);
 }

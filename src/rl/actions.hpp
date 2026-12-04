@@ -5,7 +5,6 @@
 
 #include "game/core.hpp"
 
-// ==== ACTIONS ====
 inline constexpr std::array<GameInput, 6> kActions = {{
     {false, false, false},  // nothing
     {false, false, true },  // thrust
@@ -16,4 +15,4 @@ inline constexpr std::array<GameInput, 6> kActions = {{
 }};
 inline constexpr std::size_t kNumActions = kActions.size();
 
-using RewardFn = float (*)(const Lander& prev, const Lander& next);
+inline constexpr int kFrameSkip = 6;

@@ -7,7 +7,6 @@ namespace {
 
 constexpr float kDegToRad = 3.14159265358979f / 180.0f;
 
-// ==== PHYSICS ====
 void Rotate(Lander& l, GameInput input) {
     if (input.left)  { l.theta -= kTorque; }
     if (input.right) { l.theta += kTorque; }
@@ -28,19 +27,17 @@ void Move(Lander& l, GameInput input) {
     if (l.vy < -kMaxSpeed) { l.vy = -kMaxSpeed; }
     if (l.vx >  kMaxSpeed) { l.vx =  kMaxSpeed; }
     if (l.vx < -kMaxSpeed) { l.vx = -kMaxSpeed; }
-    
+
     l.x  += l.vx * kDeltaTime;
     l.y  += l.vy * kDeltaTime;
 
-    // Rest on the ground instead of sinking into it
     l.y = std::min(l.y, kGroundHeight);
 }
 
-void UpdateFuel(Lander& l, GameInput input) { 
-    if (input.thrust && l.HasFuel()) { --l.fuel; } 
+void UpdateFuel(Lander& l, GameInput input) {
+    if (input.thrust && l.HasFuel()) { --l.fuel; }
 }
 
-// ==== STATUS ====
 Status NextStatus(const Lander& l, GameInput input) {
     if (l.IsOutOfBounds()) { return Status::Lost; }
 

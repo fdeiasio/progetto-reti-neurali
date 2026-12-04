@@ -2,12 +2,10 @@
 #include "game/core.hpp"
 #include "render/rendering.hpp"
 
-static const RngFactory rngFactory{kMasterSeed};
-
 int main() {
     const Renderer gameWindow;
 
-    Rng landerRng = rngFactory.Create(kStreamPlay);
+    Rng landerRng{kStreamPlay};
     Lander lander = RandomLander(landerRng);
 
     while (!gameWindow.ShouldClose()) {

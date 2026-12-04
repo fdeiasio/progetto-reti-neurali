@@ -1,44 +1,34 @@
-#include <cstdio>
 #include <cstring>
 
 #include "rl/dq/dqagent.hpp"
 #include "rl/reward.hpp"
+#include "rl/evaluate.hpp"
 #include "rl/q/qagent.hpp"
+#include "shared/logger.hpp"
 
-constexpr int kEvalEpisodes = 20000;
+static const RngFactory rngFactory{kMasterSeed};
 
-const RngFactory rngs{kMasterSeed + 1};
+constexpr int kTestEpisodes = 20000;
 
 template <class AgentT>
 int Eval() {
-    Rng    agent_rng = rngs.Create(kStreamAgent);
-    AgentT agent(agent_rng);
-
+    Rng agentRng = rngFactory.Create(kStreamAgent);
+    AgentT agent(agentRng);
     if (!agent.Load()) {
-        std::fprintf(stderr, "cannot load %s (run make train first)\n", AgentT::kWeightsPath);
+        logger::Error("cannot load %s", AgentT::kWeightsPath);
         return 1;
     }
 
-    int wins = 0;
-    for (int i = 0; i < kEvalEpisodes; i++) {
-        Rng lander_rng = rngs.Create(kStreamLander, i);
-        Lander lander  = RandomLander(lander_rng);
+    const float rate = 100.0f * SuccessRate(agent, kStreamTest, kTestEpisodes);
+    logger::Info("test success %.2f%% on %d episodes)", rate, kTestEpisodes);
 
-        while (!lander.IsFinished()) {
-            GameInput input = kActions[agent.GreedyAction(lander)];
-            lander.Update(input, kFrameSkip);
-        }
-        wins += (lander.status == Status::Won);
-    }
-
-    std::printf("success %d/%d = %.1f%%\n", wins, kEvalEpisodes, 100.0 * wins / kEvalEpisodes);
     return 0;
 }
 
 int main(int argc, char** argv) {
     const char* name = argc > 1 ? argv[1] : "q";
-    if (std::strcmp(name, "q")  == 0) return Eval<QAgent>();
-    if (std::strcmp(name, "dq") == 0) return Eval<DQAgent>();
-    std::fprintf(stderr, "unknown agent '%s' (use q or dq)\n", name);
+    if (std::strcmp(name, "q")  == 0) { return Eval<QAgent>();  }
+    if (std::strcmp(name, "dq") == 0) { return Eval<DQAgent>(); }
+    logger::Error("unknown agent '%s' (use q or dq)", name);
     return 1;
 }

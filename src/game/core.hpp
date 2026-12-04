@@ -1,8 +1,7 @@
 #pragma once
 
-
 #include "config.hpp"
-#include "rng.hpp"
+#include "shared/rng.hpp"
 
 enum class Status { Idle, Active, Lost, Won };
 

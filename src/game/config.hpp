@@ -1,10 +1,5 @@
 #pragma once
 
-#include <cstdint>
-
-// ========================== RNG ==========================
-inline constexpr uint32_t kMasterSeed = 42;
-
 // ========================== WINDOW =======================
 inline constexpr int         kWorldWidth  = 1920;
 inline constexpr int         kWorldHeight = 1080;
@@ -36,8 +31,8 @@ inline constexpr float kVelThreshold   = 100;
 inline constexpr float kAngleThreshold = 15;
 
 // ========================== RENDERING ====================
-inline constexpr float kLanderHeight = 50;
-inline constexpr float kLanderWidth  = kLanderHeight;
-inline constexpr int kTitleFontSize  = 64;
-inline constexpr int kTextFontSize   = 32;
+inline constexpr float kLanderHeight  = 50;
+inline constexpr float kLanderWidth   = kLanderHeight;
+inline constexpr int   kTitleFontSize = 64;
+inline constexpr int   kTextFontSize  = 32;
 

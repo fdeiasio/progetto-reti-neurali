@@ -1,5 +1,7 @@
 # Tuning report: from 99% towards 100% landing success
 
+> **Historical.** This study was run on an earlier version of the q agent (mt19937 RNG, step cost −0.01, old potential, evaluation with `kEvalSalt`). Its best configuration K3 (32 tilings, α 0.2, impact speed instead of height) is no longer what the repo uses: the current q agent has 16 tilings, α 0.5 and the height feature, see [qlearning.md](qlearning.md). The method and the single-factor findings still apply.
+
 ## 1. Goal and method
 
 **Goal:** raise the greedy success rate of the tile-coding Q-learning agent from ~99% to 100%, without changing the algorithm (Q-learning, linear weights over tile coding).

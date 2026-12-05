@@ -1,4 +1,4 @@
-#include <random>
+#include <cmath>
 
 #include "rng.hpp"
 
@@ -14,7 +14,7 @@ std::size_t Rng::UniformInt(std::size_t lo, std::size_t hi) {
 }
 
 float Rng::Normal(float mu, float sigma) {
-    // TODO: implement it in a portable way
-    std::normal_distribution<float> normal(mu, sigma);
-    return normal(engine_);
+    const float u1 = 1.0f - Uniform(0, 1);
+    const float u2 = Uniform(0, 1);
+    return mu + sigma * std::sqrt(-2.0f * std::log(u1)) * std::cos(6.2831853f * u2);
 }

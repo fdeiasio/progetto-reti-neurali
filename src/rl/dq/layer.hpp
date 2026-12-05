@@ -8,35 +8,35 @@
 
 class Layer {
 public:
-    Layer(std::size_t input_size, std::size_t output_size, Rng& rng, bool use_relu = true);
+    Layer(std::size_t inputSize, std::size_t outputSize, Rng& rng, bool useRelu = true);
 
     std::vector<float> Forward(const std::vector<float>& input);
-    std::vector<float> Backward(const std::vector<float>& output_grad);
+    std::vector<float> Backward(const std::vector<float>& outputGrad);
 
     void ZeroGrad();
 
-    void AdamStep(float learning_rate, std::size_t batch_size);
-    void SgdStep(float learning_rate, std::size_t batch_size);
+    void AdamStep(float learningRate, std::size_t batchSize);
+    void SgdStep(float learningRate, std::size_t batchSize);
 
     bool Save(std::FILE* file) const;
     bool Load(std::FILE* file);
 
 private:
-    std::size_t input_size_;
-    std::size_t output_size_;
-    bool        use_relu_;
+    std::size_t inputSize_;
+    std::size_t outputSize_;
+    bool        useRelu_;
 
     std::vector<float> weights_;
     std::vector<float> biases_;
-    std::vector<float> weight_grads_;
-    std::vector<float> bias_grads_;
+    std::vector<float> weightGrads_;
+    std::vector<float> biasGrads_;
 
-    std::vector<float> weight_mean_;
-    std::vector<float> weight_var_;
-    std::vector<float> bias_mean_;
-    std::vector<float> bias_var_;
-    int                adam_steps_ = 0;
+    std::vector<float> weightMean_;
+    std::vector<float> weightVar_;
+    std::vector<float> biasMean_;
+    std::vector<float> biasVar_;
+    int                adamSteps_ = 0;
 
-    std::vector<float> last_input_;
-    std::vector<float> last_output_;
+    std::vector<float> lastInput_;
+    std::vector<float> lastOutput_;
 };

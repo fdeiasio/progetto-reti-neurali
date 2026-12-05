@@ -24,17 +24,17 @@ public:
     std::size_t GreedyAction(const Lander& state);
     std::size_t ChooseAction(const Lander& state, float epsilon);
 
-    void Update(const Lander& state, std::size_t action, RewardFn reward, const Lander& next, float learning_rate);
+    void Update(const Lander& state, std::size_t action, RewardFn reward, const Lander& next, float learningRate);
 
     bool Save(const char* path = kWeightsPath) const;
     bool Load(const char* path = kWeightsPath);
 
 private:
-    void TrainBatch(float learning_rate);
+    void TrainBatch(float learningRate);
     const Transition& SampleTransition();
 
-    Rng          init_rng_;
-    Rng          sample_rng_;
+    Rng          initRng_;
+    Rng          sampleRng_;
     Mlp          net_;
     Mlp          target_;
     ReplayBuffer buffer_;

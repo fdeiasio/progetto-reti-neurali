@@ -36,6 +36,6 @@ private:
     Rng                rng_{kStreamAgent};
 
     // next state of one step is the state of the following one, so this saves two of three encodes
-    Lander             cached_lander_;
-    TileCoder::Tiles   cached_tiles_{};
+    Lander             cachedLander_;
+    TileCoder::Tiles   cachedTiles_{};
 };

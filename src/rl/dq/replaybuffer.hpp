@@ -10,7 +10,7 @@ struct Transition {
     Features    state;
     std::size_t action;
     float       reward;
-    Features    next_state;
+    Features    nextState;
     bool        done;
 };
 

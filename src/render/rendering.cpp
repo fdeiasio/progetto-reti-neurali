@@ -58,19 +58,19 @@ void DrawBackground(const Texture2D& bg) {
 }
 
 void DrawEndScreen(const Font& font, const char* title, const char* subtitle) {
-    const Vector2 title_size = MeasureTextEx(font, title, kTitleFontSize, 0);
-    const Vector2 title_pos{
-        GetScreenWidth() / 2 - title_size.x / 2,
-        GetScreenHeight() / 2 - title_size.y / 2 - 100,
+    const Vector2 titleSize = MeasureTextEx(font, title, kTitleFontSize, 0);
+    const Vector2 titlePos{
+        GetScreenWidth() / 2 - titleSize.x / 2,
+        GetScreenHeight() / 2 - titleSize.y / 2 - 100,
     };
-    DrawTextEx(font, title, title_pos, kTitleFontSize, 0, WHITE);
+    DrawTextEx(font, title, titlePos, kTitleFontSize, 0, WHITE);
 
-    const Vector2 subtitle_size = MeasureTextEx(font, subtitle, kTextFontSize, 0);
-    const Vector2 subtitle_pos{
-        GetScreenWidth() / 2 - subtitle_size.x / 2,
-        title_pos.y + title_size.y + 20,
+    const Vector2 subtitleSize = MeasureTextEx(font, subtitle, kTextFontSize, 0);
+    const Vector2 subtitlePos{
+        GetScreenWidth() / 2 - subtitleSize.x / 2,
+        titlePos.y + titleSize.y + 20,
     };
-    DrawTextEx(font, subtitle, subtitle_pos, kTextFontSize, 0, WHITE);
+    DrawTextEx(font, subtitle, subtitlePos, kTextFontSize, 0, WHITE);
 }
 
 void DrawFuelDisplay(const Font& font, int fuel) {

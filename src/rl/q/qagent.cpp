@@ -6,11 +6,11 @@
 #include "qagent.hpp"
 
 const TileCoder::Tiles& QAgent::TilesOf(const Lander& state) {
-    if (std::memcmp(&state, &cached_lander_, sizeof state) != 0) {
-        cached_lander_ = state;
-        cached_tiles_  = TileCoder::Encode(Normalize(state));
+    if (std::memcmp(&state, &cachedLander_, sizeof state) != 0) {
+        cachedLander_ = state;
+        cachedTiles_  = TileCoder::Encode(Normalize(state));
     }
-    return cached_tiles_;
+    return cachedTiles_;
 }
 
 std::vector<float> QAgent::QValues(const TileCoder::Tiles& tiles) const {

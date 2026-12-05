@@ -25,8 +25,8 @@ float Potential(const Lander& l) {
 
 }  // namespace
 
-float Reward(const Lander& prev, const Lander& next, float gamma_skip) {
-    float r = kRewardStep * kFrameSkip + gamma_skip * Potential(next) - Potential(prev);
+float Reward(const Lander& prev, const Lander& next, float gammaSkip) {
+    float r = kRewardStep * kFrameSkip + gammaSkip * Potential(next) - Potential(prev);
     if (next.status == Status::Won)       r += kRewardWin;
     else if (next.status == Status::Lost) r += kRewardCrash;
     return r;
